@@ -1,0 +1,308 @@
+// 作品数据 —— 唯一真源。加作品只改这一个文件。
+// 字段说明见 README.md。所有数字必须可追溯到本机文件；来源写进 source 字段供核验。
+
+// 以全局对象挂载（非 ES module），这样直接双击 file:// 打开也能跑，不依赖本地服务器。
+window.PROFILE = {
+  name: "金芳芳",
+  alias: "Freya",
+  role: "AI 产品经理 · AI Agent 与垂直行业应用",
+  tagline: '4 年 AI 产品经验，6 个产品从 0 到 1，覆盖教育、女性健康、文化消费、新能源、<span class="nb">金融科技</span> 5 个领域。',
+  summary:
+    '我做的多数不是模型，而是把模型塞进一个真实流程里，<span class="nb">让一线的人真的用起来</span>。',
+  ledeHTML:
+    '<p class="lede">4 年 AI 产品经验，6 个产品从 0 到 1，覆盖教育、女性健康、文化消费、新能源、<span class="nb">金融科技</span> 5 个领域。</p>' +
+    '<p class="lede">我做的多数不是模型，而是把模型塞进一个真实流程里，<span class="nb">让一线的人真的用起来</span>。</p>',
+  location: "杭州",
+  education: "浙江大学 海洋地质 硕士",
+  contact: [
+    { label: "邮箱", value: "Kingjfx22@163.com", href: "mailto:Kingjfx22@163.com" },
+  ],
+  links: [],
+  stats: [
+    { value: "4 年", label: "AI 产品经验" },
+    { value: "6 个", label: "产品 0 → 1" },
+    { value: "5 大", label: "覆盖行业" },
+    { value: "85%", label: "故障预测准确率" },
+  ],
+};
+
+window.WORKS = [
+  {
+    id: "juejue",
+    order: 1,
+    title: "觉觉",
+    subtitle: "AI-native 自我觉察与成长伙伴",
+    tag: "自有产品",
+    tagType: "own",
+    period: "2026",
+    stage: "MVP 原型可运行 · 完整路演包 v1.2",
+    summary:
+      "不是又一个日记 App。觉觉以「事后叙述」为入口——你讲一件刚发生的事，它帮你照见你在人、事、关系里的真实反应，然后把你带回当下。",
+    highlights: [
+      "定义了三支柱体系：观察自己 → 关系觉醒 → 个人成长，每条觉察都挂在用户原话上，可验证也可划掉",
+      "明确划出边界：不是日记 App、不是心理咨询、不是聊天机器人、不是关系分析器",
+      "从 0 到 1 产出了 13 篇完整路演文档（定位 / 用户画像 / 功能架构 / PRD / 商业模式 / 竞品 / 增长 / 埋点 / 需求池 / Evals 测试集 / 路演脚本）",
+      "做出了能点的对话原型与 IP 形象资产（绒绒），把产品从文档推到可演示状态",
+    ],
+    metrics: [
+      { value: "13 篇", label: "路演包文档" },
+      { value: "3 支柱", label: "产品体系" },
+      { value: "12 份", label: "Evals 测试集用例" },
+    ],
+    evidence: [
+      { label: "可运行对话原型", note: "chat-prototype-mvp.html（单文件，136KB）" },
+      { label: "路演包 v1.2", note: "13 篇文档，含路演脚本与 Evals 测试集" },
+      { label: "IP 视觉资产", note: "绒绒角色 6 帧切图 + contact sheet" },
+    ],
+    confidentiality: "自有项目，可完全公开",
+    source: "Obsidian OPC/AI觉醒-觉觉/1-构思/2-路演包1.2/ · 2-IP/1 IP思考1.1/",
+    tags: ["产品定义", "0→1", "AI 陪伴", "IP"],
+  },
+  {
+    id: "smo-workbench",
+    order: 2,
+    title: "自媒体运营工作台",
+    subtitle: "多账号内容运营系统（React + Vite + TypeScript）",
+    tag: "自有产品",
+    tagType: "own",
+    period: "2026",
+    stage: "可运行 · 13 个功能页 + Node 服务端",
+    summary:
+      "给自己搭的工具：一个工作台管住多平台账号的选题库、创作进度、发布排期与数据复盘，并和 Obsidian 知识库双向同步。",
+    highlights: [
+      "13 个完整页面：总览 / 选题 / 日历 / 发布 / 数据分析 / 分发 / 素材 / 评论 / 热点跟拍 / 今日 / 助手 / 账号 / 设置",
+      "内容状态机按实际生产流程重排为 7 态（选题中 → 已确认 → 创作中 → 审核中 → 待发布 → 已发布 → 已搁置）",
+      "Node 服务端持久化选题库与热点数据流，前端 TypeScript + Tailwind",
+      "选题库直接读取 Obsidian 库文件，选题不脱离原始素材",
+    ],
+    metrics: [
+      { value: "13 页", label: "功能页面" },
+      { value: "7 态", label: "内容流转状态机" },
+      { value: "7 账号", label: "纳管账号（小红书/抖音/公众号/X）" },
+    ],
+    evidence: [
+      { label: "完整代码仓库", note: "React 18 + Vite 5 + TS + Tailwind + Node server" },
+      { label: "已构建产物", note: "web/dist 已生成，可直接部署" },
+      { label: "功能清单文档", note: "合并版，含已实现 / 待改造 / 规划中三态标注" },
+    ],
+    confidentiality: "自有项目，可完全公开",
+    source: "Documents/OPC/Social-Media-Operation-AI/（server + web）",
+    tags: ["Vibe Coding", "React", "TypeScript", "自用工具"],
+  },
+  {
+    id: "a1-education",
+    order: 3,
+    title: "钉钉 A1 教育版",
+    subtitle: "面向中小学老师的 AI 助手 · 钉钉生态深度共创",
+    tag: "前雇主 · 教育 ToB",
+    tagType: "job",
+    period: "2025.06 – 2026.06",
+    stage: "0→1 落地并上架钉钉应用市场",
+    summary:
+      "两个方向：教学（课堂笔记 / 课后复盘 / 听评课）与沟通（家访 / 家长会 / 特殊学生心理）。教室装 A1 智能硬件采录音视频，后面是四段 Agent 编排。",
+    highlights: [
+      "四段 Agent 链路：采集 Agent 抓教室音视频 → 转写 Agent 结构化 → 报告生成 Agent 判别教学场景（新课 / 复习 / 讨论 / 实操）并调用对应工具 → 通知 Agent 按场景回推业务系统",
+      "用豆包 / DeepSeek / Kimi 多模型调度做协同，按场景选模型，省 token 也提响应",
+      "三大报告模块 0→1：课堂笔记（康奈尔 + Mermaid + SVG，按学生分层）、课后复盘报告（6 模块 + AI/真人双评分）、听评课报告（教研组评分维度）",
+      "复用钉钉 IM / 工作台 / 审批 / 日历原生能力，并完成企业自建应用上架，学校管理员一键安装",
+    ],
+    metrics: [
+      { value: "7.0 → 9.0", label: "AI 评分提升" },
+      { value: "5+ 所", label: "学校实际部署" },
+      { value: "4 个", label: "串行 Agent" },
+      { value: "3 大", label: "报告模块" },
+    ],
+    evidence: [
+      { label: "听评课系统 PRD V2.0", note: "含活动数据单元、录音分段、实时反馈、报告生成全流程" },
+      { label: "A1 教育版优先级记录", note: "含学校共创沟通与优先级排布" },
+    ],
+    confidentiality: "客户校名已脱敏为「5+ 所中小学 / 高校」；内部规格已去除",
+    source: "Obsidian OPC/AI教育/ · 简历 v13「壹生健康 · 产品线 1」",
+    tags: ["多 Agent 编排", "ToB SaaS", "钉钉生态", "教育"],
+  },
+  {
+    id: "vmi-private",
+    order: 4,
+    title: "V蜜 私域 AI 助手",
+    subtitle: "女性健康私域场景 · 5 个 Agent 协同",
+    tag: "前雇主 · 健康 ToB",
+    tagType: "job",
+    period: "2025",
+    stage: "深度共创客户，同时是付费用户",
+    summary:
+      "为公司最重要的付费客户搭了一套私域 AI 助手：企微回调进入口 Agent 判别意图，分流到报告解读或 RAG 检索问答，再回推用户。",
+    highlights: [
+      "五个 Agent 分工：AI 客服（24h 应答）、AI 医生（专业医学指导）、销售前导 Agent（聚合知识库供销售调用）、AI 营养师（饮食分析）、AI 情感助理（基于用户档案输出个性化内容）",
+      "多模型协同：豆蔻大模型部分参与 + 阿里百炼 + 豆包",
+      "用户分层运营：用 NLP 建个人档案（基础 / 健康 / 消费 / 情绪四维）支撑精准推送",
+      "日常运营盘活：日均群推 200–300 条、好友推送 30–100 人、激活沉默群 370 个",
+    ],
+    metrics: [
+      { value: "3.59% → 8.62%", label: "群回复率" },
+      { value: "15.3% → 51.4%", label: "好友召回率" },
+      { value: "5 个", label: "协同 Agent" },
+      { value: "370 个", label: "激活沉默群" },
+    ],
+    evidence: [{ label: "简历 v13 成果段", note: "含场景 / 任务 / 行动 / 成果四段式完整描述" }],
+    confidentiality: "客户名保留为公开合作方；用户级数据仅呈现聚合指标",
+    source: "简历 v13「壹生健康 · 产品线 3」",
+    tags: ["RAG", "私域运营", "用户分层", "ToB 共创"],
+  },
+  {
+    id: "ai-class-advisor",
+    order: 5,
+    title: "AI 班主任 / 鑫学伴",
+    subtitle: "K12 家校联动 · 老师 / 家长 / 学生三端",
+    tag: "前雇主 · 教育 ToC",
+    tagType: "job",
+    period: "2025",
+    stage: "0→1 落地三端 Agent 与端侧硬件",
+    summary:
+      "从一句真实诉求出发：「培养好习惯要家长和老师一起督促」。任务、日程、习惯、情绪四类内容串起来，学生端用 App + 智能硬件承接，反馈回流老师与家长。",
+    highlights: [
+      "三个 Agent：任务推送（老师+家长协同督促事项生成任务与日程）、学习习惯（按日/周/学期跟踪养成）、情绪反馈（日常与紧急心理沟通触发情绪档案与异常提醒）",
+      "钉钉 × App × 硬件数据闭环：钉钉回传驱动学生端 Agent，学生端反馈回流老师与家长端",
+      "复用公司鑫学家庭教育大模型（自研教育领域模型），结合 5w+ 条老师标注数据",
+      "沉淀三端联动 SOP，把老师反馈、硬件与 App 使用情况回流到家长和老师端",
+    ],
+    metrics: [
+      { value: "60%+", label: "任务完成率" },
+      { value: "3 端", label: "老师 / 家长 / 学生联动" },
+      { value: "3 个", label: "协同 Agent" },
+    ],
+    evidence: [{ label: "简历 v13 成果段", note: "含端侧硬件多模态承接方式" }],
+    confidentiality: "模型具体参数已去除，仅表述为「自研教育领域模型」",
+    source: "简历 v13「壹生健康 · 产品线 2」",
+    tags: ["三端联动", "硬件", "习惯养成", "ToC"],
+  },
+  {
+    id: "gasi",
+    order: 6,
+    title: "盖思 · 碳资产与清洁能源风控",
+    subtitle: "AI 金融产品经理 · ToB + ToG",
+    tag: "前雇主 · 金融科技",
+    tagType: "job",
+    period: "2023.11 – 2024.06",
+    stage: "8 个月，签约 5 家企业",
+    summary:
+      "用历史数据建模碳期权与远期合约，叠加 LSTM 预测政策波动，把一个卖不动的碳资产交易业务做成了能签单的 B 端产品。",
+    highlights: [
+      "基于 JKM / CCH 历史数据搭 Python 建模框架，设计碳期权与远期合约定价方案",
+      "用 LSTM 预测政策波动与市场风险，开发「七天锁价套餐」降低客户决策门槛",
+      "服务某能源集团与区域化工企业（ToB + ToG 混合场景）",
+    ],
+    metrics: [
+      { value: "5 家", label: "签约企业" },
+      { value: "1600 万", label: "合同潜在收入" },
+      { value: "+30%", label: "锁价套餐转化率" },
+    ],
+    evidence: [{ label: "简历 v13 成果段", note: "金额为合同潜在值，非已回款" }],
+    confidentiality: "客户名已脱敏为「某能源集团 / 区域化工企业」",
+    source: "简历 v13「浙江盖思新能源」",
+    tags: ["Python", "LSTM", "ToG", "金融科技"],
+  },
+  {
+    id: "qingtu",
+    order: 7,
+    title: "氢途 · T240 氢燃料电池",
+    subtitle: "故障预测与 AI 型谱规划工具",
+    tag: "前雇主 · 新能源",
+    tagType: "job",
+    period: "2023.02 – 2023.09",
+    stage: "8 个月，推动机型迭代立项",
+    summary:
+      "100 台样机跑实验室温差测试，用 LSTM 做温度 / 电压 / 电流 / 气压故障预测，预测准确率 85%，直接推动 T240 迭代立项。",
+    highlights: [
+      "T240 型号氢气电磁 LSTM 故障预测：100 台样机实验室温差测试，四维参数同步建模",
+      "推动 T240 迭代立项，并配套开发 AI 型谱规划工具，支持 10+ 车型匹配",
+    ],
+    metrics: [
+      { value: "85%", label: "预测准确率" },
+      { value: "100 台", label: "样机测试规模" },
+      { value: "-30%", label: "T240 迭代周期" },
+    ],
+    evidence: [{ label: "简历 v13 成果段", note: "四维参数与准确率均有原始记录" }],
+    confidentiality: "可公开（不含客户机密）",
+    source: "简历 v13「浙江氢途科技」",
+    tags: ["LSTM", "硬件预测", "新能源"],
+  },
+  {
+    id: "wusheng",
+    order: 8,
+    title: "無聲MuSing",
+    subtitle: "非遗首饰品牌 · AI 提效与私域转化",
+    tag: "前雇主 · 文化消费",
+    tagType: "job",
+    period: "2024.03 – 2025.04",
+    stage: "1 年 1 个月，社群 + 私域双线",
+    summary:
+      "线下高端定制 + 线上私域，客单价 300–2000 元。最有价值的一段不是增长本身，而是把工艺师从「画图」环节里解放出来的 AI 生成管线。",
+    highlights: [
+      "基于 Stable Diffusion + ComfyUI 搭非遗纹样 AI 生成管线，把工艺师从画图环节释放出来",
+      "Prompt 工程优化推荐策略，社群互动数据驱动用户偏好模型",
+      "300+ 精准用户私域运营，复购周期稳定在 3–4 个月",
+    ],
+    metrics: [
+      { value: "+42%", label: "社群转化率" },
+      { value: "+100%", label: "半年 GMV" },
+      { value: "300+", label: "私域用户" },
+    ],
+    evidence: [{ label: "简历 v13 成果段", note: "含客单价与复购周期" }],
+    confidentiality: "可公开（品牌已更名 / 停业，历史合作关系不影响表述）",
+    source: "简历 v13「無聲MuSing」",
+    tags: ["SD / ComfyUI", "私域", "AIGC 管线", "文化消费"],
+  },
+  {
+    id: "xiaohongshu-ip",
+    order: 9,
+    title: "中医药小红书 IP",
+    subtitle: "内容运营 · 一次没跑通的闭环，和它教我的事",
+    tag: "前雇主 · 内容运营",
+    tagType: "job",
+    period: "2023.10 – 2024.03",
+    stage: "6 个月，峰值 8000 粉",
+    summary:
+      "用 ChatGPT / Gemini 批量生成选题库，每周 3–4 篇，配醒图做视觉。数据上跑赢了，商业模式上没跑通——账号最终停了。",
+    highlights: [
+      "建立选题库 + 视觉素材的工业化产出流程，每周稳定 3–4 篇",
+      "建立用户偏好模型指导选题",
+      "复盘结论写得很直白：内容 → 商品 → 供应链的闭环没跑通，验证了「内容不等于生意」",
+    ],
+    metrics: [
+      { value: "8000", label: "粉丝峰值" },
+      { value: "700+", label: "累计引流" },
+      { value: "+40%", label: "转化率" },
+    ],
+    evidence: [{ label: "简历 v13「反思」段", note: "含停运原因的结构化复盘" }],
+    confidentiality: "可公开",
+    source: "简历 v13「中医药小红书 IP」",
+    tags: ["内容运营", "爆款选题", "复盘"],
+  },
+];
+
+window.WRITING = [
+  {
+    title: "企业本体论：人人都是 FDE",
+    kind: "课程学习",
+    note: "Palantir FDE 模式拆解 + 自己的落地笔记",
+    source: "OPC/课程学习/企业本体论：人人都是 FDE/ · OPC/AI FDE/",
+  },
+  {
+    title: "Prompt 工程技巧库 / GraphRAG 灵感库 / AI 编程工具对比",
+    kind: "方法论沉淀",
+    note: "持续维护的工程方法论合集，非一次性文章",
+    source: "OPC/AI PM能力/AI PM学习资料/🧠 思考灵感/",
+  },
+  {
+    title: "10 篇 AI 工程论文笔记",
+    kind: "论文",
+    note: "Vibe Coding、Prompt Engineering、Agent 多模态综述、GraphRAG 等",
+    source: "OPC/AI PM能力/AI PM学习资料/Papers/",
+  },
+  {
+    title: "对标账号实测研究",
+    kind: "自媒体方法论",
+    note: "带真实数据的小红书对标研究，含藏赞比差异分析",
+    source: "OPC/AI+自媒体/小红书启动/专业号/10-对标研究.md · 19-新增对标实测",
+  },
+];

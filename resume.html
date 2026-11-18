@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历 · 金芳芳 · AI 产品经理</title>
+<meta name="description" content="金芳芳：AI 产品经理，4 年 6 个产品从 0 到 1，AI Agent + 垂直行业应用。">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/resume.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+</head>
+<body class="resume-page">
+
+<div class="r-actions">
+  <div class="wrap">
+    <a class="btn btn-ghost" href="index.html">← 返回作品集</a>
+    <button class="btn btn-primary" onclick="window.print()">打印 / 存为 PDF</button>
+  </div>
+</div>
+
+<article class="resume">
+  <header class="r-head">
+    <div>
+      <h1>金芳芳 <span class="r-alias">Freya</span></h1>
+      <div class="r-role">AI 产品经理 · 4 年 6 个产品从 0 到 1 · AI Agent + 垂直行业应用 · Vibe Coding</div>
+      <div class="r-meta">杭州 · 浙江大学 海洋地质 硕士 · 邮箱 Kingjfx22@163.com · 微信 Kingjfx</div>
+    </div>
+  </header>
+
+  <section class="r-sec">
+    <h2>Professional Summary</h2>
+    <p>主导 6 个 AI 产品从 0 到 1，覆盖女性健康、教育 ToB SaaS、教育 ToC 三端联动、文化消费、新能源、金融科技 5 大领域。核心能力：AI Agent + 多智能体编排、Prompt 工程（49+ 实战）、知识库 + RAG、多模态（语音 / 图像 / 文字）、多模型集成（百炼 / 豆包 / DeepSeek / Kimi）、Vibe Coding（Cursor / Claude Code / Codex / 自建 Agent 工作流）、Python + LSTM、ToC 私域运营、ToB SaaS 共创销售。</p>
+  </section>
+
+  <section class="r-sec">
+    <h2>Work Experience</h2>
+
+    <article class="r-job">
+      <div class="r-job-head">
+        <h3>壹生健康 <span class="r-muted">· AI 产品经理</span></h3>
+        <span class="r-when">2025.06 – 2026.06 · 1 年</span>
+      </div>
+
+      <h4>产品线 1：A1 教育版 <span class="r-muted">教育 ToB SaaS · 与钉钉产品团队深度共创 · 钉钉应用市场上架 · 5+ 校共创</span></h4>
+      <p><b>场景</b>：面向中小学老师的 AI 助手，涵盖两大方向——<b>教学</b>（课堂授课 + 课后 3 报告：课堂笔记 / 课后复盘 / 听评课）与<b>沟通</b>（家访 / 家长会 / 日常及紧急特殊学生心理沟通，部分优化中）。智能硬件 A1 部署在教室采集课堂录音。</p>
+      <ul>
+        <li><b>钉钉生态深度集成</b>：与钉钉产品团队深度共创，复用钉钉 IM / 工作台 / 审批 / 日历等原生能力，构建教育垂直场景。</li>
+        <li><b>钉钉应用市场上架</b>：完成企业自建应用上架流程，支持学校管理员一键安装部署。</li>
+        <li><b>多 Agent 编排</b>：采集 Agent 自动抓取教室音视频 → 转写 Agent 将内容结构化文本化 → 报告生成 Agent 自动判别教学场景（新课 / 复习 / 讨论 / 实操）并调用对应 tools 生成 3 大报告 → 通知 Agent 按场景调用不同消息接口回传业务系统「报告已生成」状态；靠豆包 / DeepSeek / Kimi 多模型调度，节省 token + 提升响应。</li>
+        <li><b>3 大模块</b>：课堂笔记（康奈尔 + Mermaid + SVG，4 学生层级分层）、课后复盘报告（6 模块 + AI/真人双评分）、听评课报告（教研组评分维度）。</li>
+        <li><b>B 端客户</b>：6 所中小学 / 高校（均通过钉钉平台触达与服务）。</li>
+        <li><b>C 端定价验证</b>：高校访谈 80% 留学生认可 ¥799 定价。</li>
+      </ul>
+      <p class="r-result"><b>成果</b>：0→1 落地 3 大报告模块 + 多 Agent 全链路上线；AI 评分 7.0 → 9.0；钉钉应用市场累计部署 5+ 学校。</p>
+
+      <h4>产品线 2：AI 班主任 <span class="r-muted">教育 ToC · 老师 / 家长 / 学生 3 端联动 + 鑫学伴 App + 智能硬件</span></h4>
+      <p><b>场景</b>：面向 K12 家庭的家校联动 AI 班主任，使用公司自研教育领域大模型（基于开源基座 + 5w 条老师标注数据微调）。基于「为培养学生良好习惯，需要家长和老师共同督促」的真实诉求，沉淀任务列表 / 日程 / 学习习惯 / 情绪反馈等内容。</p>
+      <ul>
+        <li><b>钉钉生态部署</b>：老师接收内容、家长接收信息、内容反馈均在钉钉生态完成。</li>
+        <li><b>学生端</b>：鑫学伴 App + 配套智能硬件（语音 / 视频 / 触屏多模态），学生内容反馈和接受都在 App + 硬件中。</li>
+        <li><b>多 Agent 编排</b>：任务推送 Agent 根据老师 + 家长协同督促事项生成学生任务列表与日程 → 学习习惯 Agent 结合自研教育大模型按日 / 周 / 学期跟踪习惯养成 → 情绪反馈 Agent 基于学生沟通内容（每日 + 紧急心理沟通）触发情绪档案更新与异常提醒。</li>
+        <li><b>钉钉 × App/硬件数据闭环</b>：以钉钉回传数据驱动 App + 硬件上的学生端 Agent，再将学生端反馈回流至钉钉端老师 / 家长端。</li>
+        <li><b>3 端联动 SOP</b>：根据老师反馈 + 学生端硬件 + App 使用情况，将相关信息反馈到家长和老师端。</li>
+      </ul>
+      <p class="r-result"><b>成果</b>：0→1 落地 3 端 Agent + 自研教育大模型全链路；任务完成率 60%+。</p>
+
+      <h4>产品线 3：AI 妇科医生 + V蜜 <span class="r-muted">女性健康 ToB · 深度共创客户 · 300+ 群 / 1896 好友 / 500+ 年卡</span></h4>
+      <p><b>场景</b>：AI 妇科医生面向女性健康 B 端客户（医院等）输出专业医学能力；V蜜 为深度共创付费客户，公司为其搭建女性健康私域 AI 助手，集成 5 大 AI 能力。多模型协同（豆蔻大模型部分参与 + 阿里百炼 + 豆包）。</p>
+      <ul>
+        <li><b>客户关系</b>：V蜜 既是深度共创客户，也是公司付费用户；公司为其完整跑通「私域 AI 助手」业务场景并激活。</li>
+        <li><b>私域运营</b>：日均群推 200–300 条、好友推送 30–100 人；激活沉默群 370 个。</li>
+        <li><b>用户分层运营</b>：NLP 个人档案（基础 / 健康 / 消费 / 情绪 4 维）支撑精准化运营。</li>
+        <li><b>5 大 AI Agent</b>：① AI 客服 24h 智能应答；② AI 医生专业医学指导；③ 销售前导 Agent 聚合用户知识库内容为销售环节提供资源；④ AI 营养师对用户饮食分析与解读；⑤ AI 情感助理基于用户档案 + 真实数据输出个性化情感内容。</li>
+        <li><b>多 Agent 分流架构</b>：入口 Agent 接收企微回调消息并判别意图 → 报告解读走报告解读 Agent、问题咨询走 RAG 检索 + 问题改写 Agent → 经消息 tool 通过第三方接口回推用户。</li>
+      </ul>
+      <p class="r-result"><b>成果</b>：群回复率（回复群数 / 总群数）3.59% → 8.62%；好友召回率 15.3% → 51.4%。</p>
+    </article>
+
+    <article class="r-job">
+      <div class="r-job-head">
+        <h3>無聲MuSing <span class="r-muted">· AI 产品经理</span></h3>
+        <span class="r-when">2024.03 – 2025.04 · 1 年 1 个月</span>
+      </div>
+      <p><b>场景 / 任务</b>：非遗首饰品牌（线下高端定制 + 线上私域），300+ 精准用户，客单价 300–2000 元，复购 3–4 个月。</p>
+      <p><b>行动</b>：基于 Stable Diffusion + ComfyUI 搭建非遗纹样 AI 生成管线，将工艺师从「画图」环节释放；Prompt 工程优化推荐策略，社群互动数据驱动用户偏好模型。</p>
+      <p class="r-result"><b>成果</b>：社群转化率 +42%、GMV 半年 +100%、复购周期稳定 3–4 个月。</p>
+    </article>
+
+    <article class="r-job">
+      <div class="r-job-head">
+        <h3>浙江盖思新能源 <span class="r-muted">· AI 金融产品经理</span></h3>
+        <span class="r-when">2023.11 – 2024.06 · 8 个月</span>
+      </div>
+      <p><b>场景 / 任务</b>：碳排放权交易 + 清洁能源风险管理。客户：某能源集团、区域化工 / 陶瓷企业（ToB + ToG）。</p>
+      <p><b>行动</b>：基于 JKM / CCH 历史数据 Python 建模框架设计碳期权 / 远期合约；LSTM 预测政策波动 + 市场风险，开发「七天锁价套餐」。</p>
+      <p class="r-result"><b>成果</b>：签约 5 家企业，潜在收入 1600 万；「七天锁价套餐」转化率 +30%。</p>
+    </article>
+
+    <article class="r-job">
+      <div class="r-job-head">
+        <h3>浙江氢途科技 <span class="r-muted">· AI 产品经理</span></h3>
+        <span class="r-when">2023.02 – 2023.09 · 8 个月</span>
+      </div>
+      <p><b>场景</b>：氢燃料电池厂商，T240 型号氢气电磁 <b>LSTM 故障预测</b>：100 台样机实验室温差测试，预测温度 / 电压 / 电流 / 气压，准确率 85%。</p>
+      <p><b>行动</b>：推动 T240 迭代立项 + AI 型谱规划工具（10+ 车型匹配）。</p>
+      <p class="r-result"><b>成果</b>：T240 迭代周期 -30%；市场竞争力 +25%。</p>
+    </article>
+
+    <article class="r-job">
+      <div class="r-job-head">
+        <h3>中医药小红书 IP <span class="r-muted">· 内容运营</span></h3>
+        <span class="r-when">2023.10 – 2024.03 · 6 个月</span>
+      </div>
+      <p><b>行动</b>：用 ChatGPT、Gemini 生成爆款选题库（每周 3–4 篇）+ 醒图优化视觉素材；建立用户偏好模型。</p>
+      <p class="r-result"><b>成果</b>：累计引流 700+、粉丝峰值 8000、转化率 +40%。</p>
+      <p><b>反思</b>：账号因商业模式未跑通（供应链未跟上）停止运营 —— 验证「内容 → 商品 → 供应链」闭环重要性。</p>
+    </article>
+
+    <article class="r-job">
+      <div class="r-job-head">
+        <h3>蚂蚁金服-浙大 PM 训练营 <span class="r-muted">· 实习 + 培训</span></h3>
+        <span class="r-when">2022.12 – 2023.01 · 2 个月</span>
+      </div>
+      <p><b>行动</b>：设计支付小程序智能推荐（用户行为预测算法）+ NLP 反馈优化；贡献新手代码库文档，被蚂蚁真实业务采纳。</p>
+      <p class="r-result"><b>成果</b>：用户留存率 +20%。</p>
+    </article>
+  </section>
+
+  <section class="r-sec">
+    <h2>Education</h2>
+    <p><b>浙江大学</b> · 海洋地质（硕士）　2018.9 – 2023.3</p>
+    <p><b>华北理工大学</b> · 海洋技术（本科）　2014.9 – 2018.6</p>
+  </section>
+
+  <section class="r-sec">
+    <h2>Skills</h2>
+    <ul class="r-skills">
+      <li><b>AI 应用</b>：AI Agent 编排 · 多智能体协同 · Prompt 工程 · 知识库 + RAG · 多模态（语音 / 图像 / 文字）· SD / ComfyUI · NLP · Vibe Coding（Cursor / Claude Code / Codex / Dify）</li>
+      <li><b>模型集成</b>：阿里百炼 · 豆包 · DeepSeek · Kimi · 豆蔻（部分参与）· 多模型 token 优化</li>
+      <li><b>数据 / 建模</b>：Python · LSTM（85% 准确率）· 用户分层 · A/B 测试 · 数据闭环</li>
+      <li><b>产品 / 运营</b>：Axure · PRD（10+）· B 端 SaaS 架构 · ToC 私域 SOP · 客户共创 · 钉钉应用市场</li>
+      <li><b>行业</b>：医疗 ToB/ToC · 教育 ToB/ToC · 文化消费 · 新能源 · 金融科技</li>
+    </ul>
+  </section>
+
+  <section class="r-sec">
+    <h2>Certifications</h2>
+    <p>人工智能训练师（高级）· ITCILO AI · NVIDIA AGI · PMEC 产品经理 · LSSWB 项目认证</p>
+  </section>
+
+  <footer class="r-foot">
+    本页为对外脱敏版：客户校名与企业名已替换为泛称，模型参数已去除表述方式。
+    完整版（含客户名）可在面试或商务沟通中提供。
+  </footer>
+</article>
+
+</body>
+</html>

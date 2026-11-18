@@ -1,0 +1,5 @@
+# 本地私密材料，不部署上线
+材料清单.md
+screenshots/
+.DS_Store
+*.log
