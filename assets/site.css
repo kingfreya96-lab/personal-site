@@ -154,6 +154,10 @@ section + section { border-top: 1px solid var(--line-2); }
   background: var(--job); opacity: 0; transition: opacity 0.18s ease;
 }
 .card.own::before { background: var(--own); }
+.card-cta {
+  background: var(--bg-soft); border-style: dashed; border-color: #d1d5db;
+}
+.card-cta::before { background: var(--own); }
 .card:hover { transform: translateY(-2px); border-color: #d1d5db; box-shadow: 0 12px 30px rgba(17, 24, 39, 0.07); }
 .card:hover::before { opacity: 1; }
 .card-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
