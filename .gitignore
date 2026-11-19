@@ -1,5 +1,6 @@
 # 本地私密材料，不部署上线
 材料清单.md
 screenshots/
+deploy.sh
 .DS_Store
 *.log

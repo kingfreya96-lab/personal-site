@@ -77,26 +77,77 @@
     );
   }
 
+  // ---------- 二维码放大 ----------
+  function initQrLightbox() {
+    const box = document.getElementById("qrLightbox");
+    if (!box) return;
+    const img = box.querySelector("#qrLightboxImg");
+    const cap = box.querySelector("#qrLightboxCap");
+    const closeBtn = box.querySelector("#qrLightboxClose");
+
+    function open(src, alt) {
+      if (!img) return;
+      img.setAttribute("src", src);
+      img.setAttribute("alt", alt || "");
+      if (cap) cap.textContent = alt || "";
+      box.classList.add("is-open");
+      box.setAttribute("aria-hidden", "false");
+      document.body.classList.add("qr-lock");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function close() {
+      box.classList.remove("is-open");
+      box.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("qr-lock");
+      if (img) img.removeAttribute("src");
+    }
+
+    document.querySelectorAll(".soc-card-qr").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        open(btn.getAttribute("data-qr"), btn.getAttribute("data-qr-alt"));
+      });
+    });
+
+    box.addEventListener("click", (e) => {
+      if (e.target === box || e.target.closest("#qrLightboxClose")) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && box.classList.contains("is-open")) close();
+    });
+  }
+
   // ---------- 首页 ----------
   // 自媒体账号卡片：真实账号给链接，缺失账号显式标「账号待确认」，绝不伪造 URL
   function renderSocials(el) {
     if (typeof SOCIALS === "undefined" || !SOCIALS.length) return;
     el.innerHTML = SOCIALS.map((s) => {
+      // 三种形态：pending 占位 / qr 二维码（无网页链接）/ link 普通外链
+      const isQr = !s.pending && !!s.qr;
       const head = s.pending
         ? '<span class="soc-card-h soc-card-h-pending">' + esc(s.handle) + "</span>"
-        : '<a class="soc-card-h" href="' + esc(s.href) + '" target="_blank" rel="noopener">' +
-          esc(s.handle) + " ↗</a>";
-      const what = s.pending
-        ? '<p class="soc-card-what">' + esc(s.what) + "</p>"
-        : '<p class="soc-card-what">' + esc(s.what) + "</p>";
+        : isQr
+          ? '<span class="soc-card-h">' + esc(s.handle) + "</span>"
+          : '<a class="soc-card-h" href="' + esc(s.href) + '" target="_blank" rel="noopener">' +
+            esc(s.handle) + " ↗</a>";
+      const what = '<p class="soc-card-what">' + esc(s.what) + "</p>";
       const cta = s.pending
         ? '<span class="soc-card-cta soc-card-cta-pending">账号待确认</span>'
-        : '<a class="soc-card-cta" href="' + esc(s.href) + '" target="_blank" rel="noopener">去看看 →</a>';
+        : isQr
+          ? '<span class="soc-card-cta soc-card-cta-qr">微信扫码关注</span>'
+          : '<a class="soc-card-cta" href="' + esc(s.href) + '" target="_blank" rel="noopener">去看看 →</a>';
+      const qr = isQr
+        ? '<button class="soc-card-qr" type="button" data-qr="' + esc(s.qr) +
+          '" data-qr-alt="' + esc(s.qrAlt || s.handle) + '" aria-label="放大查看二维码">' +
+          '<img src="' + esc(s.qr) + '" alt="' + esc(s.qrAlt || s.handle) + '"/>' +
+          '<span class="soc-card-qr-tip">点击放大</span></button>'
+        : "";
       return (
-        '<div class="soc-card' + (s.pending ? " soc-card-pending" : "") + '">' +
+        '<div class="soc-card' + (s.pending ? " soc-card-pending" : "") +
+        (isQr ? " soc-card-hasqr" : "") + '">' +
         '<div class="soc-card-top"><span class="soc-card-plat">' + esc(s.platform) + "</span>" +
         '<span class="soc-card-role">' + esc(s.role) + "</span></div>" +
-        head + what +
+        qr + head + what +
         '<div class="soc-card-meta"><span class="soc-card-cad">更新：' + esc(s.cadence) + "</span>" +
         '<span class="soc-card-for">' + esc(s.forWho) + "</span></div>" +
         cta + "</div>"
@@ -303,7 +354,10 @@
 
     // 自媒体账号
     const socGrid = document.getElementById("socGrid");
-    if (socGrid) renderSocials(socGrid);
+    if (socGrid) {
+      renderSocials(socGrid);
+      initQrLightbox();
+    }
 
     // Vibe Coding 实验室
     const lab = document.getElementById("labGrid");

@@ -12,6 +12,7 @@
 // ------------------------------------------------------------
 // 自媒体账号 —— 获客入口
 // 有真实账号的填真链接；没有的用 pending 占位，绝不伪造 URL。
+// qr 字段：没有网页链接但可以用二维码访问的平台（如微信公众号），填站点内相对路径。
 // 与 PROFILE.links 的区别：links 是「身份入口」，SOCIALS 是「内容阵地」
 // （发什么、更新频率、适合谁看），用于首页自媒体板块。
 // ------------------------------------------------------------
@@ -52,24 +53,37 @@ window.SOCIALS = [
   {
     id: "linkedin",
     platform: "领英",
-    handle: "待补充",
-    href: "",
+    handle: "freya-kim-a3089121a",
+    href: "https://www.linkedin.com/in/freya-kim-a3089121a/",
     role: "职业身份",
     cadence: "待补充",
-    what: "待补充",
-    forWho: "待补充",
-    pending: true,
+    what: "职业经历与项目背景，求职与商务合作的第一入口。",
+    forWho: "HR、猎头、想找我做事的甲方",
+    pending: false,
   },
   {
     id: "x",
     platform: "X",
-    handle: "待补充",
+    handle: "尚未开通",
     href: "",
     role: "行业观察",
-    cadence: "待补充",
-    what: "待补充",
-    forWho: "待补充",
+    cadence: "尚未开始运营",
+    what: "计划用来做行业观察与短评，目前还没开始发内容。",
+    forWho: "待开通后再补充",
     pending: true,
+  },
+  {
+    id: "wechat",
+    platform: "微信公众号",
+    handle: "未知域 UNKNOWN TERRITORY",
+    href: "",
+    role: "深度长文",
+    cadence: "选题驱动，不追热点",
+    what: "关于思想、技术与创造的深度长文：AI 落地实录、拆解与实验笔记。",
+    forWho: "想系统读我观点，而不是刷碎片的人",
+    qr: "assets/wechat-qr-2x.jpg",
+    qrAlt: "微信公众号「未知域 UNKNOWN TERRITORY」二维码，扫码关注",
+    pending: false,
   },
 ];
 

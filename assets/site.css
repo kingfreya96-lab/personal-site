@@ -660,3 +660,64 @@ img { max-width: 100%; }
 .lab-cta { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
 .lab-cta-planned { color: var(--ink-4); font-weight: 500; }
 .lab.lab-planned { background: var(--bg-1); border-style: dashed; }
+
+/* ============ 自媒体：二维码卡 ============ */
+
+.soc-card-hasqr { position: relative; }
+.soc-card-qr {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px; cursor: zoom-in; text-align: left;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.soc-card-qr:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
+.soc-card-qr:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.soc-card-qr img {
+  width: 78px; height: 78px; flex: 0 0 78px; display: block;
+  border-radius: 6px; background: #fff;
+  image-rendering: -webkit-optimize-contrast;
+}
+.soc-card-qr-tip {
+  font-size: 12.5px; color: var(--ink-3); line-height: 1.55;
+}
+.soc-card-qr-tip::after {
+  content: " ↗"; color: var(--accent); font-weight: 700;
+}
+.soc-card-cta-qr { color: var(--accent); font-weight: 600; }
+
+/* ============ 二维码放大层 ============ */
+
+.qr-lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(12, 14, 18, .72);
+  padding: 24px;
+}
+.qr-lightbox.is-open { display: flex; }
+.qr-lightbox-inner {
+  background: #fff; border-radius: 16px; padding: 26px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  max-width: 92vw; box-shadow: 0 24px 60px rgba(0, 0, 0, .3);
+}
+.qr-lightbox-inner img {
+  width: min(58vw, 420px); height: auto; display: block; border-radius: 8px;
+}
+.qr-lightbox-cap {
+  margin: 0; font-size: 13.5px; color: var(--ink-3); text-align: center; max-width: 420px;
+}
+.qr-lightbox-close {
+  position: absolute; top: 18px; right: 22px;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .12);
+  color: #fff; font-size: 24px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.qr-lightbox-close:hover { background: rgba(255, 255, 255, .22); }
+.qr-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body.qr-lock { overflow: hidden; }
+
+@media (max-width: 620px) {
+  .soc-card-qr img { width: 64px; height: 64px; flex: 0 0 64px; }
+  .qr-lightbox-inner { padding: 20px; }
+  .qr-lightbox-inner img { width: min(78vw, 320px); }
+}
