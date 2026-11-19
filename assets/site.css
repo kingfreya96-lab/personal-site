@@ -606,29 +606,29 @@ img { max-width: 100%; }
 
 /* ============ 自媒体板块 ============ */
 
-.soc {
+.soc-card {
   border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: #fff;
   display: flex; flex-direction: column; gap: 10px;
 }
-.soc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.soc-plat {
+.soc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.soc-card-plat {
   font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
   color: var(--ink-2); background: var(--bg-2); padding: 3px 9px; border-radius: 999px;
 }
-.soc-role { font-size: 12px; color: var(--ink-3); }
-.soc-h { font-size: 16px; font-weight: 650; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
-.soc-h:hover { color: var(--accent); }
-.soc-h-pending { color: var(--ink-3); font-weight: 600; }
-.soc-what { font-size: 13.5px; color: var(--ink-3); line-height: 1.65; flex: 1; }
-.soc-pending .soc-what { color: var(--ink-4); }
-.soc-meta { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-4); }
-.soc-for { color: var(--ink-3); }
-.soc-cta {
+.soc-card-role { font-size: 12px; color: var(--ink-3); }
+.soc-card-h { font-size: 16px; font-weight: 650; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.soc-card-h:hover { color: var(--accent); }
+.soc-card-h-pending { color: var(--ink-3); font-weight: 600; }
+.soc-card-what { font-size: 13.5px; color: var(--ink-3); line-height: 1.65; flex: 1; }
+.soc-card.soc-card-pending .soc-card-what { color: var(--ink-4); }
+.soc-card-meta { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ink-4); }
+.soc-card-for { color: var(--ink-3); }
+.soc-card-cta {
   font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none;
   border-top: 1px solid var(--line); padding-top: 10px;
 }
-.soc-cta-pending { color: var(--ink-4); font-weight: 500; }
-.soc.soc-pending { background: var(--bg-1); border-style: dashed; }
+.soc-card-cta-pending { color: var(--ink-4); font-weight: 500; }
+.soc-card.soc-card-pending { background: var(--bg-1); border-style: dashed; }
 
 /* ============ Vibe Coding 实验室 ============ */
 

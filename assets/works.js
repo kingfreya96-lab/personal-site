@@ -9,6 +9,70 @@
 // ============================================================
 
 // 以全局对象挂载（非 ES module）：直接双击 file:// 打开也能跑。
+// ------------------------------------------------------------
+// 自媒体账号 —— 获客入口
+// 有真实账号的填真链接；没有的用 pending 占位，绝不伪造 URL。
+// 与 PROFILE.links 的区别：links 是「身份入口」，SOCIALS 是「内容阵地」
+// （发什么、更新频率、适合谁看），用于首页自媒体板块。
+// ------------------------------------------------------------
+window.SOCIALS = [
+  {
+    id: "xhs",
+    platform: "小红书",
+    handle: "金沐瑶Freya",
+    href: "https://www.xiaohongshu.com/user/profile/979054637",
+    role: "主阵地",
+    cadence: "日常更新",
+    what: "AI 产品经理的真实工作日常：需求怎么拆、AI 怎么接进一线流程、踩过的坑复盘。",
+    forWho: "想找 AI 产品岗 / 想让 AI 真落地的团队",
+    pending: false,
+  },
+  {
+    id: "xhs-zora",
+    platform: "小红书",
+    handle: "金昕zora",
+    href: "",
+    role: "副号",
+    cadence: "待补充",
+    what: "待补充",
+    forWho: "待补充",
+    pending: true,
+  },
+  {
+    id: "github",
+    platform: "GitHub",
+    handle: "kingfreya96-lab",
+    href: "https://github.com/kingfreya96-lab",
+    role: "代码留痕",
+    cadence: "项目驱动",
+    what: "工程实践与代码：Prompt / Agent / RAG 相关的小项目与踩坑记录。",
+    forWho: "想看技术可行性、想聊落地方案的同行",
+    pending: false,
+  },
+  {
+    id: "linkedin",
+    platform: "领英",
+    handle: "待补充",
+    href: "",
+    role: "职业身份",
+    cadence: "待补充",
+    what: "待补充",
+    forWho: "待补充",
+    pending: true,
+  },
+  {
+    id: "x",
+    platform: "X",
+    handle: "待补充",
+    href: "",
+    role: "行业观察",
+    cadence: "待补充",
+    what: "待补充",
+    forWho: "待补充",
+    pending: true,
+  },
+];
+
 window.PROFILE = {
   name: "金芳芳",
   alias: "Freya",
@@ -21,35 +85,18 @@ window.PROFILE = {
   location: "杭州",
   education: "浙江大学 海洋地质 硕士",
   email: "Kingjfx22@163.com",
-  // 社交入口：有真实账号的填真链接；没有的用 pending 占位，绝不伪造
-  links: [
-    {
-      label: "小红书",
-      handle: "金沐瑶Freya",
-      href: "https://www.xiaohongshu.com/user/profile/979054637",
-      note: "生活号 · 日常在发",
-    },
-    {
-      label: "GitHub",
-      handle: "kingfreya96-lab",
-      href: "https://github.com/kingfreya96-lab",
-      note: "代码与工程实践",
-    },
-    {
-      label: "领英",
-      handle: "待补充",
-      href: "",
-      pending: true,
-      note: "账号开通中",
-    },
-    {
-      label: "X",
-      handle: "待补充",
-      href: "",
-      pending: true,
-      note: "账号开通中",
-    },
-  ],
+  // 社交入口由 SOCIALS 派生（唯一真源）。
+  // 顶部与联系区展示：主阵地 + 代码留痕 + 职业身份 + 行业观察（副号不在此重复出现）。
+  // 派生字段：label=平台, handle=账号, href=链接, note=角色, pending=是否占位
+  links: SOCIALS.filter(
+    (s) => s.role === '主阵地' || s.role === '代码留痕' || s.role === '职业身份' || s.role === '行业观察'
+  ).map((s) => ({
+    label: s.platform,
+    handle: s.handle,
+    href: s.href,
+    note: s.role,
+    pending: s.pending,
+  })),
   stats: [
     { value: "4 年", label: "AI 产品经验" },
     { value: "6 个", label: "产品 0 → 1" },
@@ -590,70 +637,6 @@ window.WORKS = [
     ],
     source: "公开简历 v13 · 内容运营成果段",
     tags: ["内容运营", "爆款选题", "复盘"],
-  },
-];
-
-// ------------------------------------------------------------
-// 自媒体账号 —— 获客入口
-// 有真实账号的填真链接；没有的用 pending 占位，绝不伪造 URL。
-// 与 PROFILE.links 的区别：links 是「身份入口」，SOCIALS 是「内容阵地」
-// （发什么、更新频率、适合谁看），用于首页自媒体板块。
-// ------------------------------------------------------------
-window.SOCIALS = [
-  {
-    id: "xhs",
-    platform: "小红书",
-    handle: "金沐瑶Freya",
-    href: "https://www.xiaohongshu.com/user/profile/979054637",
-    role: "主阵地",
-    cadence: "日常更新",
-    what: "AI 产品经理的真实工作日常：需求怎么拆、AI 怎么接进一线流程、踩过的坑复盘。",
-    forWho: "想找 AI 产品岗 / 想让 AI 真落地的团队",
-    pending: false,
-  },
-  {
-    id: "xhs-zora",
-    platform: "小红书",
-    handle: "金昕zora",
-    href: "",
-    role: "副号",
-    cadence: "待补充",
-    what: "待补充",
-    forWho: "待补充",
-    pending: true,
-  },
-  {
-    id: "github",
-    platform: "GitHub",
-    handle: "kingfreya96-lab",
-    href: "https://github.com/kingfreya96-lab",
-    role: "代码留痕",
-    cadence: "项目驱动",
-    what: "工程实践与代码：Prompt / Agent / RAG 相关的小项目与踩坑记录。",
-    forWho: "想看技术可行性、想聊落地方案的同行",
-    pending: false,
-  },
-  {
-    id: "linkedin",
-    platform: "领英",
-    handle: "待补充",
-    href: "",
-    role: "职业身份",
-    cadence: "待补充",
-    what: "待补充",
-    forWho: "待补充",
-    pending: true,
-  },
-  {
-    id: "x",
-    platform: "X",
-    handle: "待补充",
-    href: "",
-    role: "行业观察",
-    cadence: "待补充",
-    what: "待补充",
-    forWho: "待补充",
-    pending: true,
   },
 ];
 

@@ -83,22 +83,22 @@
     if (typeof SOCIALS === "undefined" || !SOCIALS.length) return;
     el.innerHTML = SOCIALS.map((s) => {
       const head = s.pending
-        ? '<span class="soc-h soc-h-pending">' + esc(s.handle) + "</span>"
-        : '<a class="soc-h" href="' + esc(s.href) + '" target="_blank" rel="noopener">' +
+        ? '<span class="soc-card-h soc-card-h-pending">' + esc(s.handle) + "</span>"
+        : '<a class="soc-card-h" href="' + esc(s.href) + '" target="_blank" rel="noopener">' +
           esc(s.handle) + " ↗</a>";
       const what = s.pending
-        ? '<p class="soc-what soc-pending">' + esc(s.what) + "</p>"
-        : '<p class="soc-what">' + esc(s.what) + "</p>";
+        ? '<p class="soc-card-what">' + esc(s.what) + "</p>"
+        : '<p class="soc-card-what">' + esc(s.what) + "</p>";
       const cta = s.pending
-        ? '<span class="soc-cta soc-cta-pending">账号待确认</span>'
-        : '<a class="soc-cta" href="' + esc(s.href) + '" target="_blank" rel="noopener">去看看 →</a>';
+        ? '<span class="soc-card-cta soc-card-cta-pending">账号待确认</span>'
+        : '<a class="soc-card-cta" href="' + esc(s.href) + '" target="_blank" rel="noopener">去看看 →</a>';
       return (
-        '<div class="soc' + (s.pending ? " soc-pending" : "") + '">' +
-        '<div class="soc-top"><span class="soc-plat">' + esc(s.platform) + "</span>" +
-        '<span class="soc-role">' + esc(s.role) + "</span></div>" +
+        '<div class="soc-card' + (s.pending ? " soc-card-pending" : "") + '">' +
+        '<div class="soc-card-top"><span class="soc-card-plat">' + esc(s.platform) + "</span>" +
+        '<span class="soc-card-role">' + esc(s.role) + "</span></div>" +
         head + what +
-        '<div class="soc-meta"><span class="soc-cad">更新：' + esc(s.cadence) + "</span>" +
-        '<span class="soc-for">' + esc(s.forWho) + "</span></div>" +
+        '<div class="soc-card-meta"><span class="soc-card-cad">更新：' + esc(s.cadence) + "</span>" +
+        '<span class="soc-card-for">' + esc(s.forWho) + "</span></div>" +
         cta + "</div>"
       );
     }).join("");
