@@ -1,176 +1,215 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>金芳芳 · AI 产品经理作品集</title>
-<meta name="description" content="金芳芳（Freya）：4 年 AI 产品经验，6 个产品从 0 到 1。作品集含觉觉 AI 陪伴产品、钉钉 A1 教育版多 Agent 链路、V蜜私域 AI 助手、自研自媒体运营工作台。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金芳芳 Freya · AI 产品经理 —— 把模型塞进真实流程</title>
+<meta name="description" content="金芳芳（Freya），4 年 AI 产品经验，6 个产品 0→1，覆盖教育、女性健康、文化消费、新能源、金融科技。提供产品 0→1 定义、AI 场景落地、AI 驱动的运营与内容系统三类服务。">
 <meta name="author" content="金芳芳 Freya">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 </head>
 <body>
 
+<!-- ============ 顶栏 ============ -->
 <header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="index.html">金芳芳 <span>·</span> 作品集</a>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">金芳芳 <span>Freya</span></a>
     <nav class="nav">
-      <a href="#works">作品</a>
-      <a href="#career">履历</a>
-      <a href="#writing">方法论</a>
+      <a href="#services">能接什么活</a>
+      <a href="#scenario">你的场景</a>
+      <a href="#method">我的方法</a>
+      <a href="works.html">作品</a>
+      <a href="#social">自媒体</a>
+      <a href="#labs">实验室</a>
       <a href="#contact">联系</a>
     </nav>
+    <a class="btn btn-mini btn-primary topbar-cta" href="#contact">聊聊你的项目</a>
   </div>
 </header>
 
+<!-- ============ Hero ============ -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-left">
-      <span class="eyebrow">开放合作 · 可查作品</span>
+      <div class="eyebrow"><span class="dot"></span>AI 产品经理 · 杭州 · 可远程</div>
       <h1>我把模型塞进<em>真实流程</em>里，<br>直到一线的人真的用起来。</h1>
-      <p class="role" id="heroRole"></p>
       <div id="heroLede"></div>
-      <div class="hero-meta" id="heroMeta"></div>
-      <div class="cta">
-        <a class="btn btn-primary" href="#works">看作品 ↓</a>
-        <a class="btn btn-ghost" href="works.html">全部 9 个作品</a>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#scenario">找到我的相关经验 →</a>
+        <a class="btn btn-ghost" href="works.html">看 9 个案例</a>
         <a class="btn btn-ghost" href="resume.html">简历（可打印 PDF）</a>
       </div>
+      <div class="hero-social">
+        <span class="hero-social-label">在这里找我</span>
+        <div id="heroSocial" class="hero-social-row"></div>
+      </div>
     </div>
+
     <aside class="hero-right">
-      <h4>Now / 近况</h4>
-      <div class="row">
+      <div class="hr-head">
+        <span class="hr-status"><i class="pulse"></i>可接单</span>
+        <span class="hr-when">2026 Q4 起</span>
+      </div>
+      <h3>现在在做的事</h3>
+      <div class="hr-row">
         <div class="k">在做</div>
         <div class="v">觉觉 · AI 陪伴产品<small>从 0 到 1 定义，路演包 v1.2 + 可运行原型</small></div>
       </div>
-      <div class="row">
+      <div class="hr-row">
         <div class="k">聚焦</div>
         <div class="v">AI Agent 与垂直行业落地<small>教育 / 女性健康 / 金融科技 / 新能源</small></div>
       </div>
-      <div class="row">
+      <div class="hr-row">
         <div class="k">方法</div>
         <div class="v">先拆流程，再选模型<small>多模型调度 · RAG · 多智能体编排</small></div>
       </div>
-      <div class="row">
+      <div class="hr-row">
         <div class="k">自建</div>
         <div class="v">自媒体运营工作台<small>React + Node · 13 个功能页</small></div>
       </div>
+      <a class="hr-mail" href="mailto:Kingjfx22@163.com">Kingjfx22@163.com</a>
     </aside>
   </div>
+</section>
+
+<!-- ============ 数据带 ============ -->
+<section class="stats-band">
   <div class="wrap">
     <div class="stats" id="heroStats"></div>
   </div>
 </section>
 
-<section id="works">
+<!-- ============ 服务：我能接什么活 ============ -->
+<section class="sec services" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">Selected Works</div>
-      <h2>作品</h2>
-      <p>每条都标注了阶段、关键数字和证据来源。凡涉及前雇主的客户名与内部规格，一律已脱敏。
-        <a href="works.html" style="color:#2563eb;font-weight:600">查看完整索引 →</a>
-      </p>
+      <div class="kicker">合作方式</div>
+      <h2>我能接的三类活</h2>
+      <p>不是罗列技能，是说清楚交付什么、适合谁、拿什么证据说话。点开每一项看细节。</p>
     </div>
-    <div class="works" id="worksGrid"></div>
+    <div class="svc-grid" id="svcGrid"></div>
   </div>
 </section>
 
-<section id="career">
+<!-- ============ 场景诊断器 ============ -->
+<section class="sec scenario" id="scenario">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">Career</div>
-      <h2>履历时间线</h2>
-      <p>按时间倒序。完整版本见简历页。</p>
+      <div class="kicker">对号入座</div>
+      <h2>你的场景是哪个？</h2>
+      <p>选一个最接近的，下面会出现我在这类场景里实际做过的判断、可核验的数字，以及对应案例。选<span class="nb">「还不确定」</span>也可以。</p>
     </div>
-    <div class="timeline" id="timeline"></div>
+    <div class="scn-tabs" id="scnTabs" role="tablist"></div>
+    <div class="scn-panel" id="scnPanel"></div>
   </div>
 </section>
 
-<section id="writing">
+<!-- ============ 方法论 ============ -->
+<section class="sec method" id="method">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">Thinking</div>
-      <h2>方法论沉淀</h2>
-      <p>不是文章，是长期维护的知识库——论文笔记、Prompt 技巧、竞品实测与内容规范。</p>
+      <div class="kicker">我的方法</div>
+      <h2>五个步骤，每步都有案例兜底</h2>
+      <p>点任意一步，看它具体是什么意思，以及哪个案例在证明它。</p>
     </div>
-    <div class="writing" id="writingGrid"></div>
+    <div class="mth-wrap">
+      <div class="mth-steps" id="mthSteps" role="tablist"></div>
+      <div class="mth-detail" id="mthDetail"></div>
+    </div>
   </div>
 </section>
 
-<section id="contact">
+<!-- ============ 作品 ============ -->
+<section class="sec works" id="works">
   <div class="wrap">
-    <div class="cta-block">
-      <h2>想聊聊 AI 产品落地？</h2>
-      <p>目前开放的方向：企业 AI 落地咨询、产品 0→1 共创、AI 培训与工作流搭建。带上具体场景，我们从拆流程开始。</p>
-      <div class="cta">
-        <a class="btn btn-primary" id="mailBtn" href="#">发邮件</a>
-        <a class="btn btn-ghost" href="#works">先看作品</a>
+    <div class="sec-head row-head">
+      <div>
+        <div class="kicker">作品与存档</div>
+        <h2>9 个案例，2 个自有 + 7 个前雇主项目</h2>
+        <p>每条都写清楚：背景、我做了什么、可核验的数字、证据是什么、哪些做了脱敏。</p>
+      </div>
+      <a class="sec-more" href="works.html">查看完整索引 →</a>
+    </div>
+    <div class="work-grid" id="workGrid"></div>
+    <div class="works-foot">
+      <a class="btn btn-ghost" href="works.html">全部 9 个作品</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 自媒体 ============ -->
+<section class="sec social" id="social">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">自媒体</div>
+      <h2>我在哪儿持续输出</h2>
+      <p>内容不是站点的附属品——我大部分方法论是先在小红书和 GitHub 上写出来、被人问过、验证过，才放进案例里。</p>
+    </div>
+    <div class="soc-grid" id="socGrid"></div>
+  </div>
+</section>
+
+<!-- ============ Vibe Coding 实验室 ============ -->
+<section class="sec labs" id="labs">
+  <div class="wrap">
+    <div class="sec-head row-head">
+      <div>
+        <div class="kicker">自主项目</div>
+        <h2>Vibe Coding 实验室</h2>
+        <p>自己发起、自己上线、自己验证的项目区。和上面的履历作品分开：那些是交付给别人的，这是自己做出来的。</p>
+      </div>
+      <a class="sec-more" href="works.html#labs">查看全部 →</a>
+    </div>
+    <div class="lab-grid" id="labGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 方法论沉淀 ============ -->
+<section class="sec writing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">持续沉淀</div>
+      <h2>还在写的东西</h2>
+      <p>课程笔记、工程方法论、论文笔记、实测对标研究——不是一次性文章，是长期维护的资料库。</p>
+    </div>
+    <div class="wri-grid" id="wriGrid"></div>
+  </div>
+</section>
+
+<!-- ============ 联系 ============ -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div class="contact-left">
+        <div class="kicker light">下一步</div>
+        <h2>把你的场景说给我听</h2>
+        <p>先聊 30 分钟，把问题拆一遍，再决定要不要往下走。不合适我会直说——我的复盘里写过「闭环没跑通就是没跑通」，这事儿我不糊弄。</p>
+        <div class="contact-cta">
+          <a class="btn btn-invert" href="mailto:Kingjfx22@163.com">发邮件给我</a>
+          <a class="btn btn-ghost-invert" href="works.html">先看案例再聊</a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="ct-item"><span class="ct-k">姓名</span><span class="ct-v">金芳芳 Freya</span></div>
+        <div class="ct-item"><span class="ct-k">定位</span><span class="ct-v">AI 产品经理 · AI Agent 与垂直行业落地</span></div>
+        <div class="ct-item"><span class="ct-k">城市</span><span class="ct-v">杭州 · 可远程</span></div>
+        <div class="ct-item"><span class="ct-k">背景</span><span class="ct-v">浙江大学 海洋地质 硕士</span></div>
+        <div class="ct-item"><span class="ct-k">邮箱</span><span class="ct-v">Kingjfx22@163.com</span></div>
+        <div class="ct-item"><span class="ct-k">简历</span><span class="ct-v"><a href="resume.html">在线查看 / 打印 PDF →</a></span></div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
+<footer class="footer">
   <div class="wrap">
-    <span>© <span id="year"></span> 金芳芳 Freya · 杭州</span>
-    <span>本站内容基于公开可查材料整理，数字均可回溯至原始记录</span>
+    <span>© <span id="year"></span> 金芳芳 Freya · 个人作品站</span>
+    <span class="footer-note">所有数字均来自可核验的原始记录；客户与内部信息已脱敏</span>
   </div>
 </footer>
 
 <script src="assets/works.js"></script>
-<script>
-(function () {
-  const P = window.PROFILE, W = window.WORKS, WR = window.WRITING;
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("heroRole").textContent = P.role;
-  document.getElementById("heroLede").innerHTML = P.ledeHTML;
-  document.getElementById("heroMeta").innerHTML =
-    "<span><b>坐标</b> " + esc(P.location) + "</span>" +
-    "<span><b>学历</b> " + esc(P.education) + "</span>" +
-    P.contact.map((c) => "<span><b>" + esc(c.label) + "</b> " + esc(c.value) + "</span>").join("");
-  document.getElementById("heroStats").innerHTML = P.stats
-    .map((s) => '<div class="stat"><b>' + esc(s.value) + '</b><span>' + esc(s.label) + '</span></div>')
-    .join("");
-
-  const mail = P.contact.find((c) => c.href && c.href.startsWith("mailto:"));
-  if (mail) document.getElementById("mailBtn").setAttribute("href", mail.href);
-
-  document.getElementById("worksGrid").innerHTML = W.map((w) => {
-    const own = w.tagType === "own";
-    return '<a class="card' + (own ? " own" : "") + '" href="work.html?id=' + esc(w.id) + '">' +
-      '<div class="card-top"><span class="pill' + (own ? " own" : "") + '">' + esc(w.tag) + '</span>' +
-      '<span class="period">' + esc(w.period) + '</span></div>' +
-      '<h3>' + esc(w.title) + '</h3>' +
-      '<div class="sub">' + esc(w.subtitle) + '</div>' +
-      '<p class="desc">' + esc(w.summary) + '</p>' +
-      '<div class="mini-metrics">' + w.metrics.slice(0, 3).map((m) =>
-        '<div><b>' + esc(m.value) + '</b> ' + esc(m.label) + '</div>').join("") + '</div>' +
-      '<div class="card-foot"><span>查看详情 →</span>' +
-      '<span class="conf">' + esc(w.stage) + '</span></div>' +
-      '</a>';
-  }).join("");
-
-  const TL = [
-    { when: "2025.06 – 2026.06", org: "壹生健康 · AI 产品经理（CEO 直属）", h: "三条产品线并行", p: "A1 教育版（ToB SaaS，钉钉生态共创）、AI 班主任（ToC 三端联动）、AI 妇科医生与 V蜜私域助手。主导 4 Agent 编排链路，AI 评分 7.0→9.0，5+ 学校部署。因周末强制加班离职。" },
-    { when: "2024.03 – 2025.04", org: "無聲MuSing · AI 产品经理", h: "非遗首饰的 AI 生成管线", p: "Stable Diffusion + ComfyUI 纹样生成管线把工艺师从画图环节释放；社群转化率 +42%，半年 GMV +100%。" },
-    { when: "2023.11 – 2024.06", org: "浙江盖思新能源 · AI 金融产品经理", h: "碳资产与清洁能源风控", p: "JKM/CCH 历史数据建模 + LSTM 预测政策波动，签约 5 家企业，潜在收入 1600 万。" },
-    { when: "2023.10 – 2024.03", org: "中医药小红书 IP · 内容运营", h: "一次没跑通的闭环", p: "选题库工业化产出，峰值 8000 粉、引流 700+。供应链没跟上，账号停更——验证了「内容 → 商品 → 供应链」闭环的必要性。" },
-    { when: "2023.02 – 2023.09", org: "浙江氢途科技 · AI 产品经理", h: "T240 氢燃料电池故障预测", p: "100 台样机实验，四个参数同步建模，准确率 85%；推动机型迭代立项，迭代周期 -30%。" },
-    { when: "2022.12 – 2023.01", org: "蚂蚁金服-浙大 PM 训练营 · 实习", h: "支付小程序智能推荐", p: "用户行为预测算法 + NLP 反馈优化，方案被蚂蚁真实业务采纳，留存率 +20%。" },
-    { when: "2026 – 至今", org: "独立 · 创业与咨询并行", h: "觉觉 · 自研 AI 陪伴产品", p: "从 0 到 1 做出 AI-native 自我觉察产品的完整路演包（13 篇）与可运行原型，以及自媒体运营工作台等自建工具。" },
-  ];
-  document.getElementById("timeline").innerHTML = TL.map((t) =>
-    '<div class="tl-item"><div class="tl-when">' + esc(t.when) + '</div>' +
-    '<h4>' + esc(t.h) + '</h4><div class="tl-org">' + esc(t.org) + '</div>' +
-    '<p>' + esc(t.p) + '</p></div>').join("");
-
-  document.getElementById("writingGrid").innerHTML = WR.map((x) =>
-    '<div class="w-item"><div class="kind">' + esc(x.kind) + '</div>' +
-    '<h4>' + esc(x.title) + '</h4><p>' + esc(x.note) + '</p>' +
-    '<div class="src">' + esc(x.source) + '</div></div>').join("");
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

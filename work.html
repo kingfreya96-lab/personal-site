@@ -2,102 +2,47 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品详情 · 金芳芳作品集</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例详情 · 金芳芳 Freya</title>
+<meta name="description" content="案例详情：背景、判断、动作、结果四段解剖，附个人贡献、可核验数字与证据。">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 </head>
 <body>
 
 <header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="index.html">金芳芳 <span>·</span> 作品集</a>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">金芳芳 <span>Freya</span></a>
     <nav class="nav">
-      <a href="index.html#works">作品</a>
-      <a href="index.html#career">履历</a>
-      <a href="index.html#writing">方法论</a>
+      <a href="index.html#services">能接什么活</a>
+      <a href="index.html#scenario">你的场景</a>
+      <a href="index.html#method">我的方法</a>
+      <a href="works.html">作品</a>
       <a href="index.html#contact">联系</a>
     </nav>
+    <a class="btn btn-mini btn-primary topbar-cta" href="index.html#contact">聊聊你的项目</a>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="detail-hero">
-    <a class="backlink" href="index.html#works">← 返回作品列表</a>
-    <div id="dTop"></div>
-    <div id="dTitle"></div>
-  </div>
-  <div class="detail-grid">
-    <div id="dBody"></div>
-    <aside>
-      <div class="side-card" id="dFacts"></div>
-      <div class="side-card" id="dEvidence"></div>
-      <div class="side-card" id="dConf"></div>
-      <div id="dNav"></div>
-    </aside>
-  </div>
-</div>
+<main class="detail-wrap">
+  <div class="wrap" id="detail"></div>
+</main>
 
-<footer>
+<footer class="footer">
   <div class="wrap">
-    <span>© <span id="year"></span> 金芳芳 Freya · 杭州</span>
-    <span>本站内容基于公开可查材料整理，数字均可回溯至原始记录</span>
+    <span>© <span id="year"></span> 金芳芳 Freya · 个人作品站</span>
+    <span>所有数字均来自可核验的原始记录；客户与内部信息已脱敏</span>
   </div>
 </footer>
 
 <script src="assets/works.js"></script>
+<script src="assets/site.js"></script>
 <script>
-(function () {
-  const W = window.WORKS;
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  const id = new URLSearchParams(location.search).get("id");
-  const w = W.find((x) => x.id === id);
-  if (!w) {
-    document.getElementById("dTitle").innerHTML =
-      '<h1>没找到这个作品</h1><p style="color:#6b7280">请从<a href="index.html#works" style="color:#2563eb">作品列表</a>进入。</p>';
-    return;
-  }
-  document.title = w.title + " · 金芳芳作品集";
-
-  const own = w.tagType === "own";
-  document.getElementById("dTop").innerHTML =
-    '<div class="card-top" style="margin-bottom:0"><span class="pill' + (own ? " own" : "") + '">' + esc(w.tag) + '</span>' +
-    '<span class="period">' + esc(w.period) + ' · ' + esc(w.stage) + '</span></div>';
-  document.getElementById("dTitle").innerHTML =
-    '<h1>' + esc(w.title) + '</h1><p class="sub">' + esc(w.subtitle) + '</p>' +
-    '<div class="mini-metrics">' + w.metrics.map((m) =>
-      '<div><b>' + esc(m.value) + '</b> ' + esc(m.label) + '</div>').join("") + '</div>';
-
-  document.getElementById("dBody").innerHTML =
-    '<h3>背景</h3><p style="color:#374151">' + esc(w.summary) + '</p>' +
-    '<h3>我做了什么</h3><ul class="bullets">' +
-    w.highlights.map((h) => '<li>' + esc(h) + '</li>').join("") + '</ul>' +
-    '<h3>关键词</h3><div class="mini-metrics">' +
-    w.tags.map((t) => '<div>' + esc(t) + '</div>').join("") + '</div>';
-
-  document.getElementById("dFacts").innerHTML =
-    '<h4>关键数字</h4><div class="metrics-grid">' +
-    w.metrics.map((m) => '<div class="metric"><b>' + esc(m.value) + '</b><span>' + esc(m.label) + '</span></div>').join("") +
-    '</div>';
-
-  document.getElementById("dEvidence").innerHTML =
-    '<h4>证据</h4><ul>' +
-    w.evidence.map((e) => '<li><b>' + esc(e.label) + '</b><br><span style="color:#6b7280">' + esc(e.note) + '</span></li>').join("") +
-    '</ul>';
-
-  document.getElementById("dConf").innerHTML =
-    '<h4>保密状态</h4><div class="note-warn">' + esc(w.confidentiality) + '</div>' +
-    '<p style="margin-top:12px;font-size:12px;color:#9ca3af;font-family:ui-monospace,Menlo,monospace;word-break:break-all">' + esc(w.source) + '</p>';
-
-  const sorted = W.slice().sort((a, b) => a.order - b.order);
-  const i = sorted.findIndex((x) => x.id === w.id);
-  const prev = sorted[i - 1], next = sorted[i + 1];
-  document.getElementById("dNav").innerHTML =
-    (prev ? '<a class="side-card" style="display:block" href="work.html?id=' + esc(prev.id) + '"><span style="font-size:12px;color:#9ca3af">← 上一件</span><div style="font-weight:600;margin-top:4px">' + esc(prev.title) + '</div></a>' : '') +
-    (next ? '<a class="side-card" style="display:block" href="work.html?id=' + esc(next.id) + '"><span style="font-size:12px;color:#9ca3af">下一件 →</span><div style="font-weight:600;margin-top:4px">' + esc(next.title) + '</div></a>' : '');
-})();
+  // 页脚年份（详情页也用）
+  (function () {
+    var y = document.getElementById("year");
+    if (y) y.textContent = new Date().getFullYear();
+  })();
 </script>
 </body>
 </html>

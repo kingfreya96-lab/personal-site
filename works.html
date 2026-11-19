@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品索引 · 金芳芳</title>
+<title>作品索引 · 金芳芳 Freya</title>
 <meta name="description" content="金芳芳作品索引：9 个 AI 产品案例，含背景、个人贡献、可核验数字与证据。">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
@@ -11,109 +11,58 @@
 <body>
 
 <header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="index.html">金芳芳 <span>·</span> 作品集</a>
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">金芳芳 <span>Freya</span></a>
     <nav class="nav">
-      <a href="index.html#works">作品</a>
-      <a href="index.html#career">履历</a>
-      <a href="index.html#writing">方法论</a>
+      <a href="index.html#services">能接什么活</a>
+      <a href="index.html#scenario">你的场景</a>
+      <a href="index.html#method">我的方法</a>
+      <a href="index.html#social">自媒体</a>
+      <a href="index.html#labs">实验室</a>
       <a href="index.html#contact">联系</a>
     </nav>
+    <a class="btn btn-mini btn-primary topbar-cta" href="index.html#contact">聊聊你的项目</a>
   </div>
 </header>
 
-<section class="hero" style="padding:64px 0 40px">
+<section class="page-hero">
   <div class="wrap">
-    <span class="eyebrow">Works Index</span>
-    <h1 style="font-size:clamp(28px,4vw,40px)">作品索引</h1>
-    <p class="lede" style="max-width:700px">
-      共 <b id="totalCount"></b> 个案例。自有产品 2 个、前雇主项目 7 个。
-      每条都给出背景、本人贡献、可核验数字与证据路径；涉及客户名与内部规格的部分已脱敏，并标注保密状态。
-    </p>
+    <div class="kicker" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#2563eb;font-weight:700;margin-bottom:10px">Works Index</div>
+    <h1>作品索引</h1>
+    <p><span id="totalCount"></span>。每条都给出背景、个人贡献、可核验数字与证据；涉及客户名与内部规格的部分已脱敏，并标注保密状态。</p>
+    <div class="filter-bar" id="filters"></div>
+  </div>
+</section>
+
+<section class="sec labs" id="labs" style="padding:0 0 76px">
+  <div class="wrap">
+    <div class="sec-head row-head">
+      <div>
+        <div class="kicker">自主项目</div>
+        <h2>Vibe Coding 实验室</h2>
+        <p>自己发起、自己上线、自己验证的项目。和上面的履历作品分开：那些是交付给别人的，这是自己做出来的。</p>
+      </div>
+      <a class="sec-more" href="index.html#social">看我的自媒体 →</a>
+    </div>
+    <div class="lab-grid" id="labGrid"></div>
   </div>
 </section>
 
 <section style="padding:0 0 76px">
   <div class="wrap">
-    <div class="mini-metrics" id="filters" style="margin-bottom:28px"></div>
-    <div class="works" id="grid"></div>
-    <p id="empty" style="color:#5b6472;display:none">该分类下暂无条目。</p>
+    <div class="works-grid" id="grid"></div>
+    <p id="empty" class="empty" style="display:none">该分类下暂无条目。</p>
   </div>
 </section>
 
-<footer>
+<footer class="footer">
   <div class="wrap">
-    <span>© <span id="year"></span> 金芳芳 Freya · 杭州</span>
+    <span>© <span id="year"></span> 金芳芳 Freya · 杭州 · 可远程</span>
     <span>本站内容基于公开可查材料整理，数字均可回溯至原始记录</span>
   </div>
 </footer>
 
 <script src="assets/works.js"></script>
-<script>
-(function () {
-  const W = window.WORKS.slice().sort((a, b) => a.order - b.order);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("totalCount").textContent = W.length;
-
-  let active = "all";
-
-  const cats = [{ key: "all", label: "全部" }].concat(
-    Array.from(new Set(W.map((w) => w.tagType))).map((t) => ({
-      key: t, label: t === "own" ? "自有产品" : "前雇主项目"
-    }))
-  );
-  document.getElementById("filters").innerHTML = cats.map((c) =>
-    '<div data-cat="' + c.key + '" style="cursor:pointer;font-weight:600">' + esc(c.label) +
-    ' <span style="color:#9ca3af;font-weight:400">' +
-    (c.key === "all" ? W.length : W.filter((w) => w.tagType === c.key).length) + '</span></div>'
-  ).join("");
-
-  function render() {
-    const list = active === "all" ? W : W.filter((w) => w.tagType === active);
-    let html = list.map((w) => {
-      const own = w.tagType === "own";
-      return '<a class="card' + (own ? " own" : "") + '" href="work.html?id=' + esc(w.id) + '">' +
-        '<div class="card-top"><span class="pill' + (own ? " own" : "") + '">' + esc(w.tag) + '</span>' +
-        '<span class="period">' + esc(w.period) + '</span></div>' +
-        '<h3>' + esc(w.title) + '</h3>' +
-        '<div class="sub">' + esc(w.subtitle) + '</div>' +
-        '<p class="desc">' + esc(w.summary) + '</p>' +
-        '<div class="mini-metrics">' + w.metrics.slice(0, 3).map((m) =>
-          '<div><b>' + esc(m.value) + '</b> ' + esc(m.label) + '</div>').join("") + '</div>' +
-        '<div class="card-foot"><span>查看详情 →</span>' +
-        '<span class="conf">' + esc(w.stage) + '</span></div>' +
-        '</a>';
-    }).join("");
-    if (active === "all") {
-      html += '<div class="card card-cta"><div class="card-top"><span class="pill own">继续了解</span></div>' +
-        '<h3>还有别的问题？</h3>' +
-        '<div class="sub">合作、顾问、面试或只是想聊聊</div>' +
-        '<p class="desc">这些案例里的流程拆解和 Agent 编排方法，都可以拿出来细讲。</p>' +
-        '<div class="card-foot"><a href="index.html#contact" style="font-weight:600">联系 →</a>' +
-        '<span class="conf">杭州 · 可远程</span></div></div>';
-    }
-    document.getElementById("grid").innerHTML = html;
-    document.getElementById("empty").style.display = list.length ? "none" : "block";
-  }
-
-  document.getElementById("filters").addEventListener("click", function (e) {
-    const t = e.target.closest("[data-cat]");
-    if (!t) return;
-    active = t.dataset.cat;
-    Array.from(this.querySelectorAll("[data-cat]")).forEach((n) => {
-      n.style.background = n.dataset.cat === active ? "#111827" : "var(--bg-soft)";
-      n.style.color = n.dataset.cat === active ? "#fff" : "var(--ink-2)";
-      n.style.borderColor = n.dataset.cat === active ? "#111827" : "var(--line-2)";
-    });
-    render();
-  });
-
-  // 初始高亮
-  const first = document.querySelector('[data-cat="all"]');
-  first.style.background = "#111827"; first.style.color = "#fff"; first.style.borderColor = "#111827";
-  render();
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
