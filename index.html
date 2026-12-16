@@ -3,32 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>金芳芳 Freya · AI 产品经理 —— 把模型塞进真实流程</title>
-<meta name="description" content="金芳芳（Freya），4 年 AI 产品经验，6 个产品 0→1，覆盖教育、女性健康、文化消费、新能源、金融科技。提供产品 0→1 定义、AI 场景落地、AI 驱动的运营与内容系统三类服务。">
+<title>金芳芳 Freya · AI 产品经理 —— 作品 · 方法 · 合作</title>
+<meta name="description" content="金芳芳（Freya），4 年 AI 产品经验，6 个产品 0→1，覆盖教育、女性健康、文化消费、新能源、金融科技。10 个作品编号目录，其中 2 个可直接点开体验。">
 <meta name="author" content="金芳芳 Freya">
-<link rel="stylesheet" href="assets/site.css?v=20261119">
+<link rel="stylesheet" href="assets/site.css?v=20261217">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 </head>
 <body>
 
-<!-- ============ 顶栏 ============ -->
+<!-- ============ 顶栏（全站统一：作品 / 方法 / 合作 / 经历 / 输出 / 联系） ============ -->
 <header class="topbar">
   <div class="wrap topbar-inner">
     <a class="brand" href="index.html">金芳芳 <span>Freya</span></a>
     <nav class="nav">
-      <a href="#services">能接什么活</a>
-      <a href="#scenario">你的场景</a>
-      <a href="#method">我的方法</a>
-      <a href="works.html">作品</a>
-      <a href="#social">自媒体</a>
-      <a href="#labs">实验室</a>
+      <a href="#works">作品</a>
+      <a href="#method">方法</a>
+      <a href="#fit">合作</a>
+      <a href="#experience">经历</a>
+      <a href="#social">输出</a>
       <a href="#contact">联系</a>
     </nav>
-    <a class="btn btn-mini btn-primary topbar-cta" href="#contact">聊聊你的项目</a>
+    <a class="btn btn-mini btn-primary topbar-cta" href="resume.html">看简历</a>
   </div>
 </header>
 
-<!-- ============ Hero ============ -->
+<!-- ============ 01 Intro：定位 ============ -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-left">
@@ -36,20 +35,15 @@
       <h1>我把模型塞进<em>真实流程</em>里，<br>直到一线的人真的用起来。</h1>
       <div id="heroLede"></div>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#scenario">找到我的相关经验 →</a>
-        <a class="btn btn-ghost" href="works.html">看 9 个案例</a>
-        <a class="btn btn-ghost" href="resume.html">简历（可打印 PDF）</a>
-      </div>
-      <div class="hero-social">
-        <span class="hero-social-label">在这里找我</span>
-        <div id="heroSocial" class="hero-social-row"></div>
+        <a class="btn btn-primary" href="#works">看 10 个作品 →</a>
+        <a class="btn btn-ghost" href="#runs">直接点开跑起来的产品</a>
       </div>
     </div>
 
     <aside class="hero-right">
       <div class="hr-head">
         <span class="hr-status"><i class="pulse"></i>可接单</span>
-        <span class="hr-when">2026 Q4 起</span>
+        <span class="hr-when" id="heroWhen">2026 Q4</span>
       </div>
       <h3>现在在做的事</h3>
       <div class="hr-row">
@@ -71,113 +65,116 @@
       <a class="hr-mail" href="mailto:Kingjfx22@163.com">Kingjfx22@163.com</a>
     </aside>
   </div>
-</section>
 
-<!-- ============ 数据带 ============ -->
-<section class="stats-band">
   <div class="wrap">
     <div class="stats" id="heroStats"></div>
   </div>
 </section>
 
-<!-- ============ 服务：我能接什么活 ============ -->
-<section class="sec services" id="services">
+<!-- ============ 02 作品：编号目录 + 可体验原型（同属一个区块） ============ -->
+<section class="sec works" id="works">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">合作方式</div>
-      <h2>我能接的三类活</h2>
-      <p>不是罗列技能，是说清楚交付什么、适合谁、拿什么证据说话。点开每一项看细节。</p>
+      <div class="kicker">作品</div>
+      <h2>01 – 10，做过的十个产品</h2>
+      <p>10 个作品里，6 个是我主导从 0 到 1 的产品，3 个是我自己从零做的，1 个是内容运营复盘。点任意一行进详情，里面有背景、判断、动作、结果与脱敏说明。</p>
     </div>
-    <div class="svc-grid" id="svcGrid"></div>
+    <div class="wdir" id="workDir"></div>
+
+    <div class="sub-block" id="runs">
+      <h3 class="sub-h">其中两个，可以直接点开用</h3>
+      <p class="sub-p">下面不是截图，是真实构建产物，同源嵌在本页运行（本地静态部署，零远程依赖）。你可以直接在里面点。</p>
+      <div class="run-grid">
+        <figure class="run">
+          <div class="run-head">
+            <b>觉觉 · AI 陪伴产品</b>
+            <span>单文件原型 · 对话可用</span>
+          </div>
+          <div class="run-frame">
+            <iframe src="assets/demo/juejue-v5.html" title="觉觉 AI 陪伴产品原型" loading="lazy"></iframe>
+          </div>
+          <figcaption class="run-cap">以「事后叙述」为入口，帮你照见自己在人、事、关系里的真实反应。原型可对话。</figcaption>
+        </figure>
+        <figure class="run">
+          <div class="run-head">
+            <b>自媒体运营工作台</b>
+            <span>React + Node · 13 个功能页 · 真实构建</span>
+          </div>
+          <div class="run-frame">
+            <iframe src="assets/demo/smo/" title="自媒体运营工作台静态演示" loading="lazy"></iframe>
+          </div>
+          <figcaption class="run-cap">一个工作台管住多平台账号的选题库、创作进度、发布排期与数据复盘，并和 Obsidian 知识库同步。</figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ============ 场景诊断器 ============ -->
-<section class="sec scenario" id="scenario">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">对号入座</div>
-      <h2>你的场景是哪个？</h2>
-      <p>选一个最接近的，下面会出现我在这类场景里实际做过的判断、可核验的数字，以及对应案例。选<span class="nb">「还不确定」</span>也可以。</p>
-    </div>
-    <div class="scn-tabs" id="scnTabs" role="tablist"></div>
-    <div class="scn-panel" id="scnPanel"></div>
-  </div>
-</section>
-
-<!-- ============ 方法论 ============ -->
+<!-- ============ 03 方法：五步 ============ -->
 <section class="sec method" id="method">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">我的方法</div>
-      <h2>五个步骤，每步都有案例兜底</h2>
-      <p>点任意一步，看它具体是什么意思，以及哪个案例在证明它。</p>
+      <div class="kicker">方法</div>
+      <h2>五个步骤，每步都有作品兜底</h2>
+      <p>点任意一步，看它具体是什么意思，以及哪个作品在证明它。</p>
     </div>
     <div class="mth-wrap">
       <div class="mth-steps" id="mthSteps" role="tablist"></div>
-      <div class="mth-detail" id="mthDetail"></div>
+      <div class="mth-detail" id="mthDetail" role="tabpanel"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 作品 ============ -->
-<section class="sec works" id="works">
+<!-- ============ 04 合作：场景对号入座 + 我能接的活（合并） ============ -->
+<section class="sec fit" id="fit">
   <div class="wrap">
-    <div class="sec-head row-head">
-      <div>
-        <div class="kicker">作品与存档</div>
-        <h2>9 个案例，2 个自有 + 7 个前雇主项目</h2>
-        <p>每条都写清楚：背景、我做了什么、可核验的数字、证据是什么、哪些做了脱敏。</p>
-      </div>
-      <a class="sec-more" href="works.html">查看完整索引 →</a>
+    <div class="sec-head">
+      <div class="kicker">合作</div>
+      <h2>先对号入座，再看我能交付什么</h2>
+      <p>先选一个最接近的场景，看我在同类项目里实际做过的判断与可核验的数字；下面是我能接的三类活。选<span class="nb">「还不确定」</span>也可以。</p>
     </div>
-    <div class="work-grid" id="workGrid"></div>
-    <div class="works-foot">
-      <a class="btn btn-ghost" href="works.html">全部 9 个作品</a>
+    <div class="scn-tabs" id="scnTabs" role="tablist"></div>
+    <div class="scn-panel" id="scnPanel" role="tabpanel"></div>
+
+    <div class="sub-block">
+      <h3 class="sub-h">不管哪类场景，我交付的是这三样</h3>
+      <p class="sub-p">不是罗列技能，是说清楚交付什么、适合谁、拿什么证据说话。点开每一项看细节。</p>
+      <div class="svc-grid" id="svcGrid"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ 自媒体 ============ -->
+<!-- ============ 05 经历 ============ -->
+<section class="sec exp" id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">经历</div>
+      <h2>四年，去过哪些地方</h2>
+      <p>案例讲能力，这段讲时间线。每一行都是真实任职，成果数字来自可核验记录。</p>
+    </div>
+    <div class="exp-list" id="expList"></div>
+  </div>
+</section>
+
+<!-- ============ 06 输出：自媒体账号 + 长期资料库（合并） ============ -->
 <section class="sec social" id="social">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker">自媒体</div>
+      <div class="kicker">输出</div>
       <h2>我在哪儿持续输出</h2>
-      <p>内容不是站点的附属品——我大部分方法论是先在小红书和 GitHub 上写出来、被人问过、验证过，才放进案例里。</p>
+      <p>内容不是站点的附属品——我大部分方法论是先在小红书和 GitHub 上写出来、被人问过、验证过，才放进作品里。点账号名可跳转，公众号可扫码看长文。</p>
     </div>
     <div class="soc-grid" id="socGrid"></div>
-  </div>
-</section>
 
-<!-- ============ Vibe Coding 实验室 ============ -->
-<section class="sec labs" id="labs">
-  <div class="wrap">
-    <div class="sec-head row-head">
-      <div>
-        <div class="kicker">自主项目</div>
-        <h2>Vibe Coding 实验室</h2>
-        <p>自己发起、自己上线、自己验证的项目区。和上面的履历作品分开：那些是交付给别人的，这是自己做出来的。</p>
-      </div>
-      <a class="sec-more" href="works.html#labs">查看全部 →</a>
+    <div class="sub-block">
+      <h3 class="sub-h">还在维护的资料库</h3>
+      <p class="sub-p">课程笔记、工程方法论、论文笔记、实测对标研究——不是一次性文章，是长期维护的资料库。</p>
+      <div class="wri-grid" id="wriGrid"></div>
     </div>
-    <div class="lab-grid" id="labGrid"></div>
   </div>
 </section>
 
-<!-- ============ 方法论沉淀 ============ -->
-<section class="sec writing">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker">持续沉淀</div>
-      <h2>还在写的东西</h2>
-      <p>课程笔记、工程方法论、论文笔记、实测对标研究——不是一次性文章，是长期维护的资料库。</p>
-    </div>
-    <div class="wri-grid" id="wriGrid"></div>
-  </div>
-</section>
-
-<!-- ============ 联系 ============ -->
+<!-- ============ 07 联系 ============ -->
 <section class="sec contact" id="contact">
   <div class="wrap">
     <div class="contact-box">
@@ -187,7 +184,6 @@
         <p>先聊 30 分钟，把问题拆一遍，再决定要不要往下走。不合适我会直说——我的复盘里写过「闭环没跑通就是没跑通」，这事儿我不糊弄。</p>
         <div class="contact-cta">
           <a class="btn btn-invert" href="mailto:Kingjfx22@163.com">发邮件给我</a>
-          <a class="btn btn-ghost-invert" href="works.html">先看案例再聊</a>
         </div>
       </div>
       <div class="contact-right">
@@ -218,7 +214,7 @@
   </div>
 </div>
 
-<script src="assets/works.js?v=20261119"></script>
-<script src="assets/site.js?v=20261119"></script>
+<script src="assets/works.js?v=20261217"></script>
+<script src="assets/site.js?v=20261217"></script>
 </body>
 </html>

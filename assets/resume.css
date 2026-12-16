@@ -1,14 +1,15 @@
 /* 简历页专用样式 —— A4 打印友好 */
 
 .resume-page {
-  background: var(--bg-soft);
+  background: var(--bg);
   font-size: 14px;
   line-height: 1.72;
+  counter-reset: rsec;
 }
 
 .r-actions {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(251, 250, 246, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -18,29 +19,44 @@
 }
 
 .resume {
-  max-width: 860px;
-  margin: 28px auto 60px;
-  background: #fff;
+  max-width: 880px;
+  margin: 48px auto 84px;
+  background: rgba(255, 255, 255, 0.72);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 48px 56px;
+  border-radius: 0;
+  padding: 56px 60px;
 }
 
 .r-head {
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 18px;
-  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 24px;
+  margin-bottom: 36px;
 }
-.r-head h1 { font-size: 30px; letter-spacing: -0.01em; display: inline; }
-.r-alias { font-size: 18px; color: var(--ink-3); font-weight: 400; }
-.r-role { font-size: 14.5px; color: var(--ink-2); margin-top: 8px; font-weight: 600; }
-.r-meta { font-size: 13px; color: var(--ink-3); margin-top: 5px; }
+.r-head h1 {
+  font-size: 42px; letter-spacing: -0.03em; display: inline; font-weight: 800;
+  line-height: 1.15;
+}
+.r-alias {
+  font-size: 20px; color: var(--ink-3); font-weight: 400; letter-spacing: 0.02em;
+}
+.r-role { font-size: 15px; color: var(--ink-2); margin-top: 14px; font-weight: 600; line-height: 1.6; }
+.r-meta { font-size: 13px; color: var(--ink-3); margin-top: 7px; }
 
-.r-sec { margin-bottom: 26px; }
+.r-sec { margin-bottom: 34px; counter-increment: rsec; }
 .r-sec h2 {
-  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent); border-bottom: 1px solid var(--line);
-  padding-bottom: 6px; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-3); font-weight: 700;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px; margin-bottom: 18px;
+}
+.r-sec h2::before {
+  content: counter(rsec, decimal-leading-zero);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.06em;
+  color: var(--ink); font-weight: 700;
+}
+.r-sec h2::after {
+  content: ""; flex: 1; height: 1px; background: var(--line);
 }
 .r-sec p { color: var(--ink-2); margin-bottom: 8px; }
 
@@ -53,8 +69,8 @@
 .r-when { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .r-muted { color: var(--ink-3); font-weight: 400; font-size: 13px; }
 .r-job h4 {
-  font-size: 14.5px; margin: 14px 0 6px; color: var(--ink);
-  border-left: 3px solid var(--accent); padding-left: 9px;
+  font-size: 14.5px; margin: 18px 0 6px; color: var(--ink);
+  border-left: 2px solid var(--ink); padding-left: 10px; font-weight: 700;
 }
 .r-job ul { list-style: none; margin: 6px 0 10px; }
 .r-job ul li {
@@ -62,11 +78,11 @@
 }
 .r-job ul li::before {
   content: ""; position: absolute; left: 1px; top: 9px;
-  width: 5px; height: 5px; border-radius: 50%; background: #cbd5e1;
+  width: 4px; height: 4px; border-radius: 50%; background: var(--ink-4);
 }
 .r-result {
-  background: var(--accent-soft); border-left: 3px solid var(--accent);
-  padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 13.5px;
+  background: var(--accent-soft); border-left: 2px solid var(--accent);
+  padding: 10px 14px; border-radius: 0; font-size: 13.5px;
 }
 .r-skills { list-style: none; }
 .r-skills li { margin-bottom: 5px; color: var(--ink-2); }
@@ -76,12 +92,13 @@
 .r-job ul li, .r-result, .r-sec p { text-wrap: balance; }
 
 .r-foot {
-  margin-top: 30px; padding-top: 14px; border-top: 1px dashed var(--line);
+  margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line);
   font-size: 12px; color: var(--ink-3);
 }
 
 @media (max-width: 720px) {
-  .resume { padding: 28px 20px; margin: 16px 12px 40px; }
+  .resume { padding: 30px 22px; margin: 20px 12px 44px; }
+  .r-head h1 { font-size: 32px; }
 }
 
 @media print {

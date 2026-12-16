@@ -4,3 +4,6 @@ screenshots/
 deploy.sh
 .DS_Store
 *.log
+
+# 内部预检文件（含客户名，不部署）
+preflight-90day.yaml

@@ -29,17 +29,6 @@ window.SOCIALS = [
     pending: false,
   },
   {
-    id: "xhs-zora",
-    platform: "小红书",
-    handle: "金昕zora",
-    href: "",
-    role: "副号",
-    cadence: "待补充",
-    what: "待补充",
-    forWho: "待补充",
-    pending: true,
-  },
-  {
     id: "github",
     platform: "GitHub",
     handle: "kingfreya96-lab",
@@ -56,21 +45,10 @@ window.SOCIALS = [
     handle: "freya-kim-a3089121a",
     href: "https://www.linkedin.com/in/freya-kim-a3089121a/",
     role: "职业身份",
-    cadence: "待补充",
+    cadence: "随简历同步",
     what: "职业经历与项目背景，求职与商务合作的第一入口。",
     forWho: "HR、猎头、想找我做事的甲方",
     pending: false,
-  },
-  {
-    id: "x",
-    platform: "X",
-    handle: "尚未开通",
-    href: "",
-    role: "行业观察",
-    cadence: "尚未开始运营",
-    what: "计划用来做行业观察与短评，目前还没开始发内容。",
-    forWho: "待开通后再补充",
-    pending: true,
   },
   {
     id: "wechat",
@@ -94,34 +72,22 @@ window.PROFILE = {
   tagline:
     "4 年 AI 产品经验，6 个产品从 0 到 1，覆盖教育、女性健康、文化消费、新能源、金融科技 5 个领域。",
   ledeHTML:
-    '<p class="lede">4 年 AI 产品经验，6 个产品从 0 到 1，覆盖教育、女性健康、文化消费、新能源、<span class="nb">金融科技</span> 5 个领域。</p>' +
+    '<p class="lede">4 年 AI 产品经验，6 个产品从 0 到 1，覆盖<span class="nb">教育</span>、<span class="nb">女性健康</span>、<span class="nb">文化消费</span>、<span class="nb">新能源</span>、<span class="nb">金融科技</span> 5 个领域。</p>' +
     '<p class="lede">我做的多数不是模型，而是<span class="nb">把模型塞进一个真实流程里</span>，让一线的人真的用起来。</p>',
   location: "杭州",
   education: "浙江大学 海洋地质 硕士",
   email: "Kingjfx22@163.com",
-  // 社交入口由 SOCIALS 派生（唯一真源）。
-  // 顶部与联系区展示：主阵地 + 代码留痕 + 职业身份 + 行业观察（副号不在此重复出现）。
-  // 派生字段：label=平台, handle=账号, href=链接, note=角色, pending=是否占位
-  links: SOCIALS.filter(
-    (s) => s.role === '主阵地' || s.role === '代码留痕' || s.role === '职业身份' || s.role === '行业观察'
-  ).map((s) => ({
-    label: s.platform,
-    handle: s.handle,
-    href: s.href,
-    note: s.role,
-    pending: s.pending,
-  })),
   stats: [
     { value: "4 年", label: "AI 产品经验" },
+    { value: "10 个", label: "作品 / 项目" },
     { value: "6 个", label: "产品 0 → 1" },
     { value: "5 大", label: "覆盖行业" },
-    { value: "85%", label: "故障预测准确率" },
   ],
 };
 
 // ------------------------------------------------------------
 // 我能接什么活 —— 获客导向的服务清单
-// 每项服务都挂着对应案例，不做空泛承诺
+// 每项服务都挂着对应作品，不做空泛承诺
 // ------------------------------------------------------------
 window.SERVICES = [
   {
@@ -172,7 +138,7 @@ window.SERVICES = [
 ];
 
 // ------------------------------------------------------------
-// 场景诊断器 —— 访客选场景，返回可核验数字 + 相关案例
+// 场景诊断器 —— 访客选场景，返回可核验数字 + 相关作品
 // 这是站点的核心交互：不是内容堆叠，是让访客对号入座
 // ------------------------------------------------------------
 window.SCENARIOS = [
@@ -270,7 +236,7 @@ window.SCENARIOS = [
 ];
 
 // ------------------------------------------------------------
-// 我的方法 —— 五个步骤，每个步骤挂着证明它的案例
+// 我的方法 —— 五个步骤，每个步骤挂着证明它的作品
 // 首页做成可点交互：点步骤 → 看解释 + 看证据
 // ------------------------------------------------------------
 window.METHOD = [
@@ -322,16 +288,17 @@ window.METHOD = [
 ];
 
 // ------------------------------------------------------------
-// 作品 —— 9 个案例
+// 作品 —— 10 个作品
 // 字段：id / order / title / subtitle / tag / tagType / period / stage /
 //       summary / highlights / metrics / evidence / confidentiality /
 //       industries / service / anatomy / source / tags
-// anatomy = 案例解剖的四段（背景 → 判断 → 动作 → 结果），详情页做成可点流程
+// anatomy = 作品解剖的四段（背景 → 判断 → 动作 → 结果），详情页做成可点流程
 // ------------------------------------------------------------
 window.WORKS = [
   {
     id: "juejue",
     order: 1,
+    demo: true,
     title: "觉觉",
     subtitle: "AI-native 自我觉察与成长伙伴",
     tag: "自有产品",
@@ -365,12 +332,29 @@ window.WORKS = [
       { k: "动作", v: "定义三支柱体系与四重边界；写完 13 篇文档；做出可对话原型与 IP 形象资产。" },
       { k: "结果", v: "从零想法到可演示状态，具备对外评审与继续开发的条件。" },
     ],
+    cover: "assets/works/juejue-cover-focus.png",
+    coverAlt: "觉觉路演「产品形态」页：五个 Tab，一条心流——对话、记忆、觉醒、图谱、我的",
+    screenshots: [
+      { src: "assets/works/juejue-roadshow-hero.png", caption: "路演首屏 · 关系镜子：AI 帮你看见你和他人的关系模式" },
+      { src: "assets/works/juejue-cover-tabs.png", caption: "产品形态 · 五个 Tab，一条心流" },
+      { src: "assets/works/juejue-graph.png", tall: true, caption: "关系图谱 · 6 位人物、5 个事件节点连成一张可回看的网" },
+      { src: "assets/works/juejue-memory.png", tall: true, caption: "记忆页 · 每条线索标注依据，可补充或修正" },
+      { src: "assets/works/juejue-awaken.png", tall: true, caption: "关系觉醒 · 让 AI 指出你反复出现的关系模式" },
+      { src: "assets/works/juejue-chat.png", tall: true, caption: "首页对话 · 以「事后叙述」为入口的真实交互" },
+      { src: "assets/works/juejue-roadshow-chain.png", caption: "价值链 · 日常记录 → 记忆积累 → 关系觉醒 → 关系图谱" },
+      { src: "assets/works/juejue-roadshow-tabs.png", caption: "产品形态 · 五个 Tab，一条心流" },
+      { src: "assets/works/juejue-roadshow-persona.png", caption: "用户画像 · 三张面孔，同一种需要（P0/P1/P2）" },
+      { src: "assets/works/juejue-roadshow-biz.png", caption: "商业模式 · 从免费体验到订阅" },
+      { src: "assets/works/juejue-roadshow-value.png", caption: "核心机制 · 三个竞品做不到的事" },
+      { src: "assets/works/juejue-profile.png", tall: true, caption: "我的 · 陪伴天数、已记录经历与记忆管理入口" }
+    ],
     source: "公开作品集 · 觉觉路演包 v1.2",
     tags: ["产品定义", "0→1", "AI 陪伴", "IP"],
   },
   {
     id: "smo-workbench",
     order: 2,
+    demo: true,
     title: "自媒体运营工作台",
     subtitle: "多账号内容运营系统（React + Vite + TypeScript）",
     tag: "自有产品",
@@ -404,12 +388,61 @@ window.WORKS = [
       { k: "动作", v: "把内容流转重排为 7 态；前端 React + TS + Tailwind，后端 Node 持久化；选题库直接读知识库文件。" },
       { k: "结果", v: "13 个功能页可用，选题到发布全链路在系统内闭环。" },
     ],
+    cover: "assets/works/smo-cover-focus.png",
+    coverAlt: "自媒体运营工作台「选题库」看板：24 条真实选题卡片实时读取自 Obsidian 知识库",
+    screenshots: [
+      { src: "assets/works/smo-workbench-today-v2.png", caption: "今日督促 · 今日方向配比 + 9 条真实选题 + 写作前自查框架" },
+      { src: "assets/works/smo-workbench-topics-v2.png", caption: "选题库 · 看板视图，24 条选题实时读取自 Obsidian 知识库" },
+      { src: "assets/works/smo-workbench-home-v2.png", caption: "仪表盘 · 选题总数 24、主题分布与未来 7 天待发布" },
+      { src: "assets/works/smo-workbench-calendar-v2.png", caption: "内容日历 · 发布排期视图" },
+      { src: "assets/works/smo-workbench-review-v2.png", caption: "数据复盘 · 藏赞比驱动下一篇选题方向" },
+      { src: "assets/works/smo-workbench-accounts-v2.png", caption: "账号管理 · 4 个平台账号统一纳管" }
+    ],
     source: "公开作品集 · 自媒体运营工作台",
     tags: ["Vibe Coding", "React", "TypeScript", "自用工具"],
   },
   {
-    id: "a1-education",
+    id: "spendlens",
     order: 3,
+    title: "SpendLens",
+    subtitle: "AI 驱动的个人消费知识库与支出优化助手",
+    tag: "自有产品",
+    tagType: "own",
+    period: "2026",
+    stage: "ClawHunt 72 小时黑客松 · 上海站 商业产品赛道 · 获参与奖",
+    summary:
+      "用户拍一张账单照片，多模态大模型自动识别消费明细并沉淀成个人消费数据库，再用自然语言查询支出、自动生成月度消费报告，定位涨价与高额订阅并推荐更便宜的替代方案。",
+    highlights: [
+      "账单多模态识别与结构化沉淀：拍一张照片，自动把消费明细转成可查询的消费记录",
+      "自然语言查询与月度消费报告：用日常语言问自己的钱花在哪，输出月度消费报告",
+      "订阅与替代品优化推荐：定位涨价项与高额订阅，给出更便宜的替代方案",
+      "端到端链路 记录-理解-优化-反馈，把每一笔支出变成可追溯、可优化的数据",
+    ],
+    metrics: [
+      { value: "2 人", label: "团队规模" },
+      { value: "74 个", label: "同站参赛项目" },
+    ],
+    evidence: [
+      { label: "官方项目页", note: "ClawHunt 72 小时黑客松 · 上海站，商业产品赛道，团队 2 人" },
+    ],
+    confidentiality: "自有项目，可完全公开",
+    industries: ["finance", "other"],
+    service: "define",
+    anatomy: [
+      { k: "背景", v: "个人支出记录散在各家 App 的账单截图里，看得见花的钱，看不见可省的钱。" },
+      { k: "判断", v: "入口必须是「拍一张账单」而不是「手动记账」——手动录入的坚持成本高到无法持续。" },
+      { k: "动作", v: "定义账单多模态识别→消费数据库→自然语言查询→月度报告→订阅优化推荐的完整链路。" },
+      { k: "结果", v: "以参赛作品形态在黑客松上海站商业产品赛道完成公开呈现并获参与奖。" },
+    ],
+    cover: "assets/works/spendlens-cover.jpg",
+    coverAlt: "SpendLens 项目页封面：个人消费知识库与支出优化助手的产品视觉",
+    screenshots: [],
+    source: "公开项目页 · clawhunt.store/hackathon/shanghai#project-25",
+    tags: ["产品定义", "多模态", "黑客松", "个人消费"],
+  },
+  {
+    id: "a1-education",
+    order: 4,
     title: "钉钉 A1 教育版",
     subtitle: "面向中小学老师的 AI 助手 · 钉钉生态深度共创",
     tag: "前雇主 · 教育 ToB",
@@ -448,7 +481,7 @@ window.WORKS = [
   },
   {
     id: "vmi-private",
-    order: 4,
+    order: 5,
     title: "V蜜 私域 AI 助手",
     subtitle: "女性健康私域场景 · 5 个 Agent 协同",
     tag: "前雇主 · 健康 ToB",
@@ -462,6 +495,7 @@ window.WORKS = [
       "多模型协同：自研模型部分参与 + 阿里百炼 + 豆包",
       "用户分层运营：用 NLP 建个人档案（基础 / 健康 / 消费 / 情绪四维）支撑精准推送",
       "日常运营盘活：日均群推 200–300 条、好友推送 30–100 人、激活沉默群 370 个",
+      "私域规模 300+ 群 / 1896 好友 / 500+ 年卡：公司最重要的付费客户，我自己也是付费用户",
     ],
     metrics: [
       { value: "3.59% → 8.62%", label: "群回复率" },
@@ -484,7 +518,7 @@ window.WORKS = [
   },
   {
     id: "ai-class-advisor",
-    order: 5,
+    order: 6,
     title: "AI 班主任 / 鑫学伴",
     subtitle: "K12 家校联动 · 老师 / 家长 / 学生三端",
     tag: "前雇主 · 教育 ToC",
@@ -519,7 +553,7 @@ window.WORKS = [
   },
   {
     id: "gasi",
-    order: 6,
+    order: 7,
     title: "盖思 · 碳资产与清洁能源风控",
     subtitle: "AI 金融产品经理 · ToB + ToG",
     tag: "前雇主 · 金融科技",
@@ -553,7 +587,7 @@ window.WORKS = [
   },
   {
     id: "qingtu",
-    order: 7,
+    order: 8,
     title: "氢途 · T240 氢燃料电池",
     subtitle: "故障预测与 AI 型谱规划工具",
     tag: "前雇主 · 新能源",
@@ -586,7 +620,7 @@ window.WORKS = [
   },
   {
     id: "wusheng",
-    order: 8,
+    order: 9,
     title: "無聲MuSing",
     subtitle: "非遗饰品（汉服饰品）品牌 · AI 提效与私域转化",
     tag: "前雇主 · 文化消费",
@@ -620,7 +654,7 @@ window.WORKS = [
   },
   {
     id: "xiaohongshu-ip",
-    order: 9,
+    order: 10,
     title: "中医药小红书 IP",
     subtitle: "内容运营 · 一次没跑通的闭环，和它教我的事",
     tag: "前雇主 · 内容运营",
@@ -655,35 +689,6 @@ window.WORKS = [
 ];
 
 // ------------------------------------------------------------
-// Vibe Coding 实验室 —— 自有项目专区（后续项目挂这里）
-// 设计意图：与 WORKS（可核验的履历作品）分开，因为这类项目
-// 由 Freya 自己发起、持续迭代，不属于任何前雇主交付物。
-//
-// 字段与 WORKS 同构，但多一个 status：
-//   status: "planned"  → 占位条目，标注「筹备中」，不编造内容
-//   status: "live"     → 已上线，展示真实链接与数据
-// 新增项目只需往数组里加一条并改 status，不用改渲染逻辑。
-//
-// 后续 vibe coding 项目落地时：填 title / summary / href /
-// stack，把 status 改成 "live"，作品页与首页会自动出现卡片。
-// ------------------------------------------------------------
-window.LABS = [
-  {
-    id: "lab-slot-1",
-    title: "下一个 vibe coding 项目",
-    subtitle: "AI 产品经理的自主实验 · 筹备中",
-    status: "planned",
-    href: "",
-    stack: ["待补充"],
-    summary:
-      "这一格留给下一个自己发起、自己上线、自己验证的项目：不为交差做，为「这个想法到底能不能成立」做。",
-    metric: null,
-    note: "内容与数据待项目实际开工后补充——不预写、不编造。",
-    forWho: "想看 AI 产品经理独立把想法做成东西的人",
-  },
-];
-
-// ------------------------------------------------------------
 // 方法论沉淀 —— 公开可查的学习与写作
 // ------------------------------------------------------------
 window.WRITING = [
@@ -706,5 +711,62 @@ window.WRITING = [
     title: "对标账号实测研究",
     kind: "自媒体方法论",
     note: "带真实数据的小红书对标研究，含藏赞比差异分析",
+  },
+];
+
+// ------------------------------------------------------------
+// 工作经历时间线 —— 首页「经历」区
+// 数据源：简历 v13（assets/resume.html 与 cv.md 同源），数字均可回查。
+// 与 WORKS 的关系：WORKS 讲「做成了什么」，EXPERIENCE 讲「在哪、什么身份、
+// 什么时间」——两组不重叠，不互相覆盖。
+// ------------------------------------------------------------
+window.EXPERIENCE = [
+  {
+    org: "壹生健康",
+    role: "AI 产品经理",
+    when: "2025.06 – 2026.06 · 1 年",
+    result:
+      "3 条产品线 0→1：钉钉 A1 教育版、AI 班主任、V蜜私域助手。AI 评分 7.0 → 9.0，群回复率 3.59% → 8.62%。",
+    metric: "3 条产品线 0→1",
+  },
+  {
+    org: "無聲MuSing",
+    role: "AI 产品经理",
+    when: "2024.03 – 2025.04 · 1 年 1 个月",
+    result:
+      "用 Stable Diffusion + ComfyUI 搭非遗纹样 AI 生成管线，把工艺师从「画图」环节解放；社群转化率 +42%。",
+    metric: "社群转化 +42%",
+  },
+  {
+    org: "浙江盖思新能源",
+    role: "AI 金融产品经理",
+    when: "2023.11 – 2024.06 · 8 个月",
+    result:
+      "基于 JKM / CCH 历史数据建模，搭碳期权与远期合约定价方案，开发「七天锁价套餐」；签约 5 家企业。",
+    metric: "签约 5 家企业",
+  },
+  {
+    org: "浙江氢途科技",
+    role: "AI 产品经理",
+    when: "2023.02 – 2023.09 · 8 个月",
+    result:
+      "T240 氢燃料电池四维时序故障预测（温度 / 电压 / 电流 / 气压），预测准确率 85%，推动机型迭代立项。",
+    metric: "预测准确率 85%",
+  },
+  {
+    org: "中医药小红书 IP",
+    role: "内容运营",
+    when: "2023.10 – 2024.03 · 6 个月",
+    result:
+      "用 ChatGPT / Gemini 建选题库，每周 3–4 篇稳定产出，粉丝峰值 8000。账号因供应链未跟上停止——数据跑赢，闭环没跑通。",
+    metric: "粉丝峰值 8000",
+  },
+  {
+    org: "蚂蚁金服 · 浙大 PM 训练营",
+    role: "实习 + 培训",
+    when: "2022.12 – 2023.01 · 2 个月",
+    result:
+      "设计支付小程序智能推荐（用户行为预测）与 NLP 反馈优化；贡献的新手代码库文档被蚂蚁真实业务采纳。",
+    metric: "留存率 +20%",
   },
 ];

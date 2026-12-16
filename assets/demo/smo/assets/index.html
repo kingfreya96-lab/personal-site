@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自媒体运营工作台</title>
+    <!--
+      静态化 fetch shim：把原应用的 /api/* 请求映射到同源的 API 快照目录
+      /assets/demo/smo-api/，让 SPA 在纯静态托管下也能拿到数据。
+    -->
+    <script>
+      (function () {
+        var API_BASE = (function () {
+          var p = location.pathname;
+          var i = p.indexOf('/assets/demo/smo/');
+          return i >= 0 ? p.slice(0, i + 1) + 'assets/demo/smo-api/' : '/assets/demo/smo-api/';
+        })();
+        var STATIC_MAP = {
+          '/api/config': 'config.json',
+          '/api/accounts': 'accounts.json',
+          '/api/stats': 'stats.json',
+          '/api/today': 'today.json',
+          '/api/analytics': 'analytics.json',
+          '/api/suggestions': 'suggestions.json',
+          '/api/assets': 'assets.json',
+          '/api/comments': 'comments.json',
+          '/api/topics': 'topics.json'
+        };
+        var originalFetch = window.fetch.bind(window);
+
+        function jsonResponse(data, status) {
+          return new Response(JSON.stringify(data), {
+            status: status || 200,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+
+        function errorResponse(message, status) {
+          return new Response(JSON.stringify({ error: message }), {
+            status: status || 404,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+
+        function queryParams(search) {
+          var out = {};
+          if (!search) return out;
+          search.slice(1).split('&').forEach(function (pair) {
+            if (!pair) return;
+            var idx = pair.indexOf('=');
+            var k = idx >= 0 ? pair.slice(0, idx) : pair;
+            var v = idx >= 0 ? pair.slice(idx + 1) : '';
+            try {
+              out[decodeURIComponent(k)] = decodeURIComponent(v.replace(/\+/g, ' '));
+            } catch (e) {
+              out[k] = v;
+            }
+          });
+          return out;
+        }
+
+        window.fetch = function (input, init) {
+          var rawUrl =
+            typeof input === 'string' ? input : (input && input.url) || String(input);
+          var qIndex = rawUrl.indexOf('?');
+          var path = qIndex >= 0 ? rawUrl.slice(0, qIndex) : rawUrl;
+          var search = qIndex >= 0 ? rawUrl.slice(qIndex) : '';
+          var method = String(
+            (init && init.method) || (input && input.method) || 'GET'
+          ).toUpperCase();
+
+          // 非 /api 请求原样透传
+          if (path.indexOf('/api/') !== 0) {
+            return originalFetch(input, init);
+          }
+
+          // 静态演示只读：写操作给出明确错误而不是静默失败
+          if (method !== 'GET' && method !== 'HEAD') {
+            return Promise.resolve(
+              errorResponse('静态演示模式：不支持写操作（' + method + ' ' + path + '）', 405)
+            );
+          }
+
+          // /api/topics/:id —— 从 topics.json 中按 id 过滤单项
+          var topicsItem = path.match(/^\/api\/topics\/(.+)$/);
+          if (topicsItem) {
+            var id = decodeURIComponent(topicsItem[1]);
+            return originalFetch(API_BASE + 'topics.json')
+              .then(function (res) {
+                if (!res.ok) throw new Error('无法读取 topics.json');
+                return res.json();
+              })
+              .then(function (list) {
+                var arr = Array.isArray(list) ? list : [];
+                for (var i = 0; i < arr.length; i++) {
+                  if (String(arr[i].id) === id) return jsonResponse(arr[i], 200);
+                }
+                return errorResponse('选题不存在：' + id, 404);
+              })
+              .catch(function () {
+                return errorResponse('选题不存在：' + id, 404);
+              });
+          }
+
+          // /api/trending/:source —— 命中快照文件，缺失时返回空数组
+          var trending = path.match(/^\/api\/trending\/([^/]+)$/);
+          if (trending) {
+            var source = decodeURIComponent(trending[1]);
+            return originalFetch(API_BASE + 'trending/' + source + '.json')
+              .then(function (res) {
+                if (!res.ok) return jsonResponse([], 200);
+                return res
+                  .json()
+                  .catch(function () {
+                    return [];
+                  })
+                  .then(function (data) {
+                    return jsonResponse(data, 200);
+                  });
+              })
+              .catch(function () {
+                return jsonResponse([], 200);
+              });
+          }
+
+          // 一一对应的静态快照
+          if (STATIC_MAP[path]) {
+            var file = STATIC_MAP[path];
+            if (path === '/api/suggestions') {
+              var params = queryParams(search);
+              var theme = params.theme;
+              if (theme && theme !== '全部') {
+                return originalFetch(API_BASE + file)
+                  .then(function (res) {
+                    return res.json();
+                  })
+                  .then(function (list) {
+                    var arr = Array.isArray(list) ? list : [];
+                    return jsonResponse(
+                      arr.filter(function (item) {
+                        return item && item.theme === theme;
+                      }),
+                      200
+                    );
+                  })
+                  .catch(function () {
+                    return jsonResponse([], 200);
+                  });
+              }
+            }
+            return originalFetch(API_BASE + file, init);
+          }
+
+          // 其余未快照的 /api 路径
+          return Promise.resolve(errorResponse('未快照的接口：' + path, 404));
+        };
+      })();
+    </script>
+    <script type="module" crossorigin src="../assets/index-FpjUDUgf.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/index-D2NKbScC.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
